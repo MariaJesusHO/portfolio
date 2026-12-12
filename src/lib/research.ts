@@ -15,6 +15,17 @@ export type ResearchPiece = {
 // Ordered newest-first. Each internal piece has a page under /research/<slug>.
 export const research: ResearchPiece[] = [
   {
+    slug: "credit-card-default-prediction",
+    title: "Credit Card Default Prediction & Risk Segmentation",
+    summary:
+      "Comparing logistic regression, decision trees, neural networks and k-means clustering to predict credit card default on the UCI benchmark dataset — with analysis of model trade-offs, feature importance and risk segmentation by customer profile.",
+    date: "2026-11-01",
+    kind: "Academic investigation",
+    readingTime: "10 min read",
+    institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
+    tags: ["Machine learning", "Credit risk", "Classification", "Clustering", "Python"],
+  },
+  {
     slug: "reinforcement-learning-state-aliasing",
     title: "When Reinforcement Learning Stops Improving",
     summary:
@@ -29,10 +40,10 @@ export const research: ResearchPiece[] = [
     title: "Data Analysis: Visualisation & Classification",
     summary:
       "A two-part applied data-science study: exploratory visualisation of the Linnerud dataset, and a classification comparison (Ridge, Logistic Regression, KNN) on the Wine dataset — with feature scaling and cross-validation.",
-    date: "2025-06-01",
+    date: "2026-08-15",
     kind: "Academic investigation",
     readingTime: "9 min read",
-    institution: "University of Oxford",
+    institution: "Oxford International Study Abroad Programme",
     authors: [
       "Dante Hernandez Castellanos",
       "Maria-Jesus Huaccha",
