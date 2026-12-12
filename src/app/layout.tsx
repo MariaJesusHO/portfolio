@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 import ThemeToggle from "@/components/ThemeToggle";
 import BackToTop from "@/components/BackToTop";
+import { NavLinks } from "@/components/NavLinks";
 
 // Applies the saved palette to <html> before first paint to avoid a flash.
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`;
@@ -26,11 +27,16 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Maria-Jesus Huaccha — UX Engineering Portfolio",
+    default: "Maria-Jesus Huaccha | Systems Engineering & Applied AI",
     template: "%s — Maria-Jesus Huaccha",
   },
   description:
-    "Senior UX Designer becoming a Systems Engineer. Human-centered design for complex, AI-era products.",
+    "Systems Engineering student and Product & UX Designer developing technical expertise in artificial intelligence, machine learning and intelligent systems.",
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    siteName: "Maria-Jesus Huaccha",
+  },
 };
 
 export default function RootLayout({
@@ -56,19 +62,14 @@ export default function RootLayout({
             >
               Maria-Jesus Huaccha
             </Link>
-            <div className="flex items-center gap-6 text-sm text-[var(--muted)]">
-              <Link href="/case-studies" className="hover:text-[var(--ink)]">
-                Work
-              </Link>
-              <Link href="/research" className="hover:text-[var(--ink)]">
-                Research &amp; Writing
-              </Link>
-              <Link href="/experiments" className="hover:text-[var(--ink)]">
-                Tools / Experiments
-              </Link>
-              <Link href="/about" className="hover:text-[var(--ink)]">
-                About
-              </Link>
+            {/* Mobile nav */}
+            <div className="flex items-center gap-4 sm:hidden text-sm">
+              <NavLinks mobile />
+              <ThemeToggle />
+            </div>
+            {/* Desktop nav */}
+            <div className="hidden sm:flex items-center gap-5 text-sm">
+              <NavLinks />
               <ThemeToggle />
             </div>
           </nav>

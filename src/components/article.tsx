@@ -23,7 +23,7 @@ export function ArticleHero({
           href="/research"
           className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
         >
-          ← Research &amp; Writing
+          ← Research
         </Link>
 
         <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.25em] text-[var(--accent)]">
@@ -56,7 +56,7 @@ export function ArticleHero({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-[var(--line)] px-4 py-1.5 text-sm text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="rounded-full border border-[var(--line)] px-4 py-1.5 text-sm text-[var(--ink)] shadow-sm transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow"
               >
                 {link.label} ↗
               </a>

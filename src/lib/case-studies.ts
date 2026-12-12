@@ -48,27 +48,6 @@ export const caseStudies: CaseStudy[] = [
     confidentialityNote:
       "Personas and artifacts are synthesized composites; client details altered under confidentiality agreement.",
   },
-  {
-    slug: "refood",
-    title: "ReFood Perú",
-    tagline:
-      "A food-rescue platform connecting Lima's surplus meals with nearby consumers — before they're thrown away.",
-    period: "2026",
-    role: "UX Engineer — research, design system, and full-stack prototype",
-    tags: ["Social impact", "Behavior-change design", "Service design"],
-    links: [
-      {
-        label: "GitHub repository",
-        href: "https://github.com/MariaJesusHO/ReFood",
-      },
-      {
-        label: "Live demo",
-        href: "https://re-food-brown.vercel.app",
-      },
-    ],
-    confidentialityNote:
-      "Academic prototype developed for the course Diseño y Tecnologías UX, Systems Engineering, Universidad Peruana de Ciencias Aplicadas (UPC), 2026-1. No real transactions; all backend data is simulated.",
-  },
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
