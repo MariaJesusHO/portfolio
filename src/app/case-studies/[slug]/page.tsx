@@ -7,9 +7,12 @@ import { CaseHero, CaseBody, Section, SoonBadge } from "@/components/case-study"
 // excluded here; this dynamic route only renders the placeholder template.
 const dedicatedPages = ["facilita-peru", "refood"];
 
+// Unfinished (wip) case studies are not routable; their registry entries stay.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return caseStudies
-    .filter((cs) => !dedicatedPages.includes(cs.slug))
+    .filter((cs) => !cs.wip && !dedicatedPages.includes(cs.slug))
     .map((cs) => ({ slug: cs.slug }));
 }
 
@@ -67,7 +70,7 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const cs = getCaseStudy((await params).slug);
-  if (!cs) notFound();
+  if (!cs || cs.wip) notFound();
 
   const meta: [string, string][] = [
     ["Timeline", cs.period],
@@ -78,9 +81,9 @@ export default async function CaseStudyPage({
     <>
       <CaseHero cs={cs} meta={meta} />
       <CaseBody nav={sections.map((s) => ({ id: s.id, label: s.heading }))}>
-        <div className="space-y-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
+        <div className="space-y-3 rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--surface)] p-5">
           <SoonBadge />
-          <p className="text-lg text-[var(--ink)]">
+          <p className="text-[17px] text-[var(--ink)]">
             This case study is being written. Here&apos;s what it will cover — check
             back soon.
           </p>
@@ -94,7 +97,7 @@ export default async function CaseStudyPage({
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--accent)] underline hover:no-underline"
+                    className="prose-link"
                   >
                     {link.label}
                   </a>

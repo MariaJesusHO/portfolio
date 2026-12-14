@@ -31,7 +31,7 @@ export default function MultiAgentUXFlowPage() {
       <ProjectHero project={project} meta={meta} />
 
       <ProjectBody nav={sections}>
-        <p className="text-xl leading-relaxed text-[var(--ink)]">
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
           An LLM-assisted engineering workflow that coordinates specialised
           agents to generate, validate and integrate React/TypeScript UI
           components — with explicit human review gates at critical decision
@@ -55,7 +55,7 @@ export default function MultiAgentUXFlowPage() {
               href="https://github.com/MariaJesusHO/ai-ux-engineering"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--accent)] underline hover:no-underline"
+              className="prose-link"
             >
               ai-ux-engineering ↗
             </a>{" "}

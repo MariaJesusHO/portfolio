@@ -7,7 +7,7 @@ export type CaseStudy = {
   tags: string[];
   links?: { label: string; href: string }[];
   confidentialityNote?: string;
-  /** Case study written up but not yet published — shown as "Coming soon". */
+  /** Unfinished case study: kept in the registry but hidden from every public listing and route. */
   wip?: boolean;
 };
 
@@ -52,4 +52,9 @@ export const caseStudies: CaseStudy[] = [
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((cs) => cs.slug === slug);
+}
+
+/** Finished case studies, for public listings. */
+export function getPublishedCaseStudies(): CaseStudy[] {
+  return caseStudies.filter((cs) => !cs.wip);
 }

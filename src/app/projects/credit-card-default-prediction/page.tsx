@@ -29,8 +29,8 @@ export default function CreditCardPage() {
   const meta: [string, string][] = [
     ["Year", "2026"],
     ["Context", "Academic"],
-    ["Collaboration", "Individual"],
-    ["Role", "Data preparation, model implementation, evaluation, report"],
+    ["Collaboration", "Group project"],
+    ["Scope", "Data preparation, model implementation, evaluation, report"],
     ["Institution", "Universidad Peruana de Ciencias Aplicadas (UPC)"],
   ];
 
@@ -38,7 +38,7 @@ export default function CreditCardPage() {
     <>
       <ProjectHero project={project} meta={meta} />
 
-      <div className="mx-auto max-w-6xl px-6 pt-12">
+      <div className="container-page pt-8 empty:hidden">
         <ImagePlaceholder
           label="Model comparison chart — accuracy / F1 / AUC across logistic regression, decision tree, neural network and k-means"
           ratio="16 / 7"

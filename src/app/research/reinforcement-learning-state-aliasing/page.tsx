@@ -41,7 +41,7 @@ export default function Page() {
       />
 
       <CaseBody nav={sections}>
-        <p className="text-xl leading-relaxed text-[var(--ink)]">
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
           A delivery agent has to reach a pickup point and then carry the order
           to a drop-off, on a small city grid, at minimum total cost — without
           being told the rules. It learned the task, then stopped improving. The
@@ -206,7 +206,7 @@ export default function Page() {
         <Section id="aliasing" title="The real problem: state aliasing">
           <p className="leading-relaxed text-[var(--muted)]">
             P1 and D1 are resampled every episode, but the agent observes only{" "}
-            <code className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[13px]">
+            <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">
               (row, column, phase)
             </code>
             . The pickup and delivery locations are missing from the state — so
@@ -229,7 +229,7 @@ export default function Page() {
           <p className="leading-relaxed text-[var(--muted)]">
             The fix is not to tune α again — it is to give the agent the
             information missing from its state: extend it to{" "}
-            <code className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[13px]">
+            <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">
               (row, col, P1row, P1col, D1row, D1col, phase)
             </code>
             , so previously aliased layouts become distinct states.

@@ -29,16 +29,17 @@ export default function SectionNav({ items }: { items: NavItem[] }) {
   }, [items]);
 
   return (
-    <aside className="hidden w-44 shrink-0 lg:block">
-      <nav className="sticky top-24 space-y-2.5 text-sm">
+    <aside className="hidden w-48 shrink-0 lg:block">
+      <nav aria-label="On this page" className="sticky top-[calc(var(--header-h)+32px)] space-y-1 border-l border-[var(--line)] text-sm">
         {items.map(({ id, label }) => (
           <a
             key={id}
             href={`#${id}`}
+            aria-current={active === id ? "location" : undefined}
             className={
               active === id
-                ? "block font-medium text-[var(--accent)]"
-                : "block text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+                ? "-ml-px block border-l-2 border-[var(--accent)] py-1 pl-3 font-medium text-[var(--accent)]"
+                : "-ml-px block border-l-2 border-transparent py-1 pl-3 text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
             }
           >
             {label}

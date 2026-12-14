@@ -1,9 +1,7 @@
-import Link from "next/link";
 import type { ResearchPiece } from "@/lib/research";
+import { DetailHero } from "./detail";
 
-/* ── Hero band for a research / writing piece ──────────────────────────────
-   Mirrors CaseHero (case-study.tsx) but keyed to a ResearchPiece and links
-   back to the Research & Writing index. */
+/* ── Hero for a research piece — shared DetailHero keyed to a ResearchPiece */
 
 export function ArticleHero({
   piece,
@@ -17,54 +15,19 @@ export function ArticleHero({
   links?: { label: string; href: string }[];
 }) {
   return (
-    <section className="border-b border-[var(--line)] bg-[var(--surface)]">
-      <div className="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:pt-16">
-        <Link
-          href="/research"
-          className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
-        >
-          ← Research
-        </Link>
-
-        <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.25em] text-[var(--accent)]">
+    <DetailHero
+      back={{ href: "/research", label: "Research" }}
+      eyebrow={
+        <p className="label">
           {piece.kind}
           {piece.institution ? ` · ${piece.institution}` : ""}
         </p>
-        <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
-          {piece.title}
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-[var(--muted)] sm:text-xl">
-          {piece.summary}
-        </p>
-
-        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--line)] pt-8 sm:grid-cols-3">
-          {meta.map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-xs uppercase tracking-[0.2em] text-[var(--faint)]">
-                {k}
-              </dt>
-              <dd className="mt-2 text-[15px] text-[var(--ink)]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {links && links.length > 0 && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-[var(--line)] px-4 py-1.5 text-sm text-[var(--ink)] shadow-sm transition-all hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow"
-              >
-                {link.label} ↗
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
+      }
+      title={piece.title}
+      summary={piece.summary}
+      meta={meta}
+      links={links}
+    />
   );
 }
 
@@ -87,10 +50,10 @@ export function DataTable({
     numeric && i > 0 ? "text-right tabular-nums" : "text-left";
   return (
     <figure className="space-y-3">
-      <div className="overflow-x-auto rounded-xl border border-[var(--line)]">
+      <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--line)]">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-[var(--accent-soft)]">
+            <tr className="bg-[var(--surface)]">
               {head.map((h, i) => (
                 <th
                   key={i}
@@ -127,7 +90,7 @@ export function DataTable({
         </table>
       </div>
       {caption && (
-        <figcaption className="text-sm text-[var(--faint)]">
+        <figcaption className="t-meta">
           {caption}
         </figcaption>
       )}
@@ -145,9 +108,9 @@ export function Callout({
   children: React.ReactNode;
 }) {
   return (
-    <aside className="rounded-xl border-l-2 border-[var(--accent)] bg-[var(--surface)] px-5 py-4">
+    <aside className="rounded-r-[var(--radius)] border-l-2 border-[var(--accent)] bg-[var(--surface)] px-5 py-4">
       {label && (
-        <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[var(--accent)]">
+        <p className="label mb-1.5">
           {label}
         </p>
       )}
@@ -169,7 +132,7 @@ export function KeyList({
     <ul className="space-y-5">
       {items.map((it) => (
         <li key={it.term} className="border-t border-[var(--line)] pt-5">
-          <p className="font-serif text-lg tracking-tight text-[var(--title)]">
+          <p className="t-h3 !text-lg">
             {it.term}
           </p>
           <p className="mt-2 leading-relaxed text-[var(--muted)]">

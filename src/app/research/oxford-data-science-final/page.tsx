@@ -30,7 +30,7 @@ export default function Page() {
       />
 
       <CaseBody nav={sections}>
-        <p className="text-xl leading-relaxed text-[var(--ink)]">
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
           The final assignment for the Data Analysis module: two self-contained
           studies. First, an exploratory <em>visualisation</em> of the Linnerud
           exercise/physiology dataset. Second, a <em>classification</em>{" "}
@@ -112,7 +112,7 @@ export default function Page() {
             The dataset was split 142 / 36 with stratification to preserve the
             three-class distribution. A Ridge classifier on the{" "}
             <strong>raw</strong> features already scored 97.22% (35/36). Wrapping
-            it in a <code className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[13px]">StandardScaler</code>{" "}
+            it in a <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">StandardScaler</code>{" "}
             pipeline raised that to <strong>100%</strong> — because Ridge&rsquo;s
             regularisation penalises coefficient size, so features on larger
             scales (e.g. proline, in the hundreds) otherwise dominate unfairly.

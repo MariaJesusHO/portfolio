@@ -41,7 +41,7 @@ export default function ReFoodPage() {
       <ProjectHero project={project} meta={meta} />
 
       {/* Cover */}
-      <div className="mx-auto max-w-6xl px-6 pt-12">
+      <div className="container-page pt-8 empty:hidden">
         <ImagePlaceholder
           label="Hero / cover shot -- ReFood explore feed and business portal side by side (app mockup)"
           ratio="16 / 8"
