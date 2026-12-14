@@ -1,38 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { MoonIcon, SunIcon } from "./ui/icons";
 
 type Theme = "light" | "dark";
 
-/**
- * Toggles the site-wide palette by setting data-theme on <html>, persisted to
- * localStorage. The initial value is applied pre-paint by the inline script in
- * layout.tsx, so this only syncs React state and handles clicks.
- */
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
+/* The theme lives on <html data-theme>, set pre-paint by the inline script in
+   layout.tsx. Subscribing to that attribute keeps every toggle instance in
+   sync without setState-in-effect. */
+function subscribe(cb: () => void) {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => obs.disconnect();
+}
+const getTheme = (): Theme =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+const getServerTheme = (): Theme => "light";
 
-  useEffect(() => {
-    const current = (document.documentElement.dataset.theme as Theme) || "light";
-    setTheme(current);
-  }, []);
+export default function ThemeToggle({ withLabel = false }: { withLabel?: boolean }) {
+  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
+  const next: Theme = theme === "light" ? "dark" : "light";
 
   function toggle() {
-    const next: Theme = theme === "light" ? "dark" : "light";
-    setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem("theme", next);
     } catch {}
   }
 
+  if (withLabel) {
+    return (
+      <button type="button" onClick={toggle} className="btn btn-secondary w-full justify-start">
+        {theme === "light" ? <MoonIcon /> : <SunIcon />}
+        {theme === "light" ? "Dark theme" : "Light theme"}
+      </button>
+    );
+  }
+
   return (
     <button
+      type="button"
       onClick={toggle}
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--ink)] transition-colors"
+      aria-label={`Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
+      className="icon-btn"
     >
-      {theme === "light" ? "◐ Dark" : "◑ Light"}
+      {theme === "light" ? <MoonIcon /> : <SunIcon />}
     </button>
   );
 }

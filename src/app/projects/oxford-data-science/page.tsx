@@ -36,7 +36,7 @@ export default function OxfordDataSciencePage() {
       <ProjectHero project={project} meta={meta} />
 
       <ProjectBody nav={sections}>
-        <p className="text-xl leading-relaxed text-[var(--ink)]">
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
           The final assignment for the Data Analysis module of the Oxford
           International Study Abroad Programme (Data Science with Python, August
           2026): two self-contained studies using real datasets. Part 1
@@ -109,7 +109,7 @@ export default function OxfordDataSciencePage() {
             The dataset was split 142 / 36 with stratification to preserve the
             three-class distribution. A Ridge classifier on raw features scored
             97.22%; adding a{" "}
-            <code className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[13px]">
+            <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">
               StandardScaler
             </code>{" "}
             pipeline raised that to <strong>100%</strong>, because
@@ -160,7 +160,7 @@ export default function OxfordDataSciencePage() {
           </p>
           <Link
             href="/research/oxford-data-science-final"
-            className="inline-flex rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--on-accent)] transition-opacity hover:opacity-90"
+            className="btn btn-primary"
           >
             Read: Data Analysis — Visualisation & Classification →
           </Link>

@@ -20,6 +20,12 @@ export type Project = {
   tags: string[];
   context: ProjectContext;
   collaboration: "individual" | "group";
+  /**
+   * Individual work done after a group project (e.g. a solo write-up).
+   * Short label, shown alongside the collaboration metadata. Only for
+   * group projects; keeps group work and individual follow-up distinct.
+   */
+  individualFollowUp?: string;
   myRole?: string;
   /** "draft" projects are excluded from all public routes, catalogues and sitemaps. */
   status: ProjectStatus;
@@ -50,7 +56,7 @@ export const projects: Project[] = [
     slug: "credit-card-default-prediction",
     title: "Credit Card Default Prediction & Risk Segmentation",
     shortDescription:
-      "Academic investigation comparing supervised learning, unsupervised clustering and neural network approaches to credit default prediction and customer risk segmentation on the UCI Default of Credit Card Clients dataset.",
+      "Comparing supervised classifiers, k-means clustering and neural networks for credit default prediction and customer risk segmentation on the UCI Default of Credit Card Clients dataset.",
     year: "2026",
     categories: ["Machine Learning", "Data Science & Analytics"],
     tags: [
@@ -62,8 +68,8 @@ export const projects: Project[] = [
       "Python",
     ],
     context: "academic",
-    collaboration: "individual",
-    myRole: "Independent academic investigation — data preparation, model implementation, evaluation and report.",
+    collaboration: "group",
+    myRole: "Group academic project — data preparation, model implementation, evaluation and report were carried out as a team.",
     status: "published",
     featured: true,
     displayOrder: 1,
@@ -89,8 +95,10 @@ export const projects: Project[] = [
     categories: ["Reinforcement Learning"],
     tags: ["Q-learning", "MDPs", "Value iteration", "State aliasing", "Python"],
     context: "academic",
-    collaboration: "individual",
-    myRole: "Independent academic investigation.",
+    collaboration: "group",
+    individualFollowUp: "Individual research article",
+    myRole:
+      "Group academic project. Individual follow-up: the research article write-up.",
     status: "published",
     featured: true,
     displayOrder: 2,
@@ -110,7 +118,7 @@ export const projects: Project[] = [
     slug: "oxford-data-science",
     title: "Exploratory Data Analysis & Supervised Classification",
     shortDescription:
-      "Academic group project from the Oxford International Study Abroad Programme exploring the Linnerud and Wine datasets through statistical analysis, visualisation, feature scaling and supervised classification.",
+      "Oxford group project exploring the Linnerud and Wine datasets through statistical analysis and visualisation, then comparing supervised classifiers with feature scaling and cross-validation.",
     year: "2026",
     categories: ["Data Science & Analytics", "Machine Learning"],
     tags: [

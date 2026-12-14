@@ -16,7 +16,7 @@ const sections = [
   { id: "overview", label: "Overview" },
   { id: "mdp", label: "Formalising the task" },
   { id: "finding", label: "The key finding" },
-  { id: "contributions", label: "My contributions" },
+  { id: "contributions", label: "Contributions" },
   { id: "full-article", label: "Full investigation" },
 ];
 
@@ -24,7 +24,8 @@ export default function RLDeliveryPage() {
   const meta: [string, string][] = [
     ["Year", "2026"],
     ["Context", "Academic"],
-    ["Collaboration", "Individual"],
+    ["Collaboration", "Group project"],
+    ["Individual follow-up", "Research article write-up"],
     ["Methods", "Value iteration · Q-learning"],
     ["Stack", "Python"],
     ["Programme", "Introduction to Reinforcement Learning"],
@@ -36,7 +37,7 @@ export default function RLDeliveryPage() {
       <ProjectHero project={project} meta={meta} />
 
       <ProjectBody nav={sections}>
-        <p className="text-xl leading-relaxed text-[var(--ink)]">
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
           A bicycle courier on a city grid. Two stages: reach the pickup, then
           reach the drop-off. No prior knowledge of the rules. The agent learned
           the task — and then stopped improving. The interesting part was not
@@ -86,7 +87,7 @@ export default function RLDeliveryPage() {
           <p className="leading-relaxed text-[var(--muted)]">
             The delivery task was formalised as a deterministic MDP on a 3×3
             grid. The state is a triple{" "}
-            <code className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[13px]">
+            <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">
               (row, col, phase)
             </code>{" "}
             where phase switches from 0 to 1 upon reaching the pickup point.
@@ -126,7 +127,7 @@ export default function RLDeliveryPage() {
               The pickup and delivery locations were resampled each episode but
               were <em>not</em> part of the state representation. The agent
               observed only{" "}
-              <code className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[13px]">
+              <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">
                 (row, col, phase)
               </code>
               — so genuinely different environments collapsed into identical
@@ -156,7 +157,12 @@ export default function RLDeliveryPage() {
         </Section>
 
         {/* 4 */}
-        <Section id="contributions" title="My contributions">
+        <Section id="contributions" title="Contributions">
+          <p className="leading-relaxed text-[var(--muted)]">
+            The modelling and experiments below were carried out as a group
+            project. My individual follow-up was the research article that
+            documents the investigation.
+          </p>
           <KeyList
             items={[
               {
@@ -193,7 +199,7 @@ export default function RLDeliveryPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/research/reinforcement-learning-state-aliasing"
-              className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--on-accent)] transition-opacity hover:opacity-90"
+              className="btn btn-primary"
             >
               Read: When RL Stops Improving →
             </Link>
@@ -201,7 +207,7 @@ export default function RLDeliveryPage() {
               href="/docs/reinforcement-learning-state-aliasing.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-[var(--line)] px-5 py-2.5 text-sm text-[var(--ink)] hover:border-[var(--accent)] transition-colors"
+              className="btn btn-secondary"
             >
               Download PDF report ↗
             </a>

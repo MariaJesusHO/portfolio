@@ -32,7 +32,7 @@ export default function Page() {
       />
 
       <CaseBody nav={sections}>
-        <p className="text-xl leading-relaxed text-[var(--ink)]">
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
           Credit default prediction sits at the intersection of machine
           learning and financial risk management. This investigation compares
           three modelling paradigms on the UCI benchmark dataset — logistic

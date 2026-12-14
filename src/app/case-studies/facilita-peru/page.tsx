@@ -39,7 +39,7 @@ export default function FacilitaPeruPage() {
       <CaseHero cs={cs} meta={meta} />
 
       {/* Cover */}
-      <div className="mx-auto max-w-6xl px-6 pt-12">
+      <div className="container-page pt-8 empty:hidden">
         <Figure
           src="/images/facilita/stats-desktop.png"
           alt="Facilita Perú statistics dashboard — overview of entities, forms, and requests across the platform"

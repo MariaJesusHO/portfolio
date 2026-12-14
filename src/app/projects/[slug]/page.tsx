@@ -58,6 +58,9 @@ export default async function ProjectPage({
     ...(project.collaboration === "group"
       ? [["Collaboration", "Group project"] as [string, string]]
       : []),
+    ...(project.individualFollowUp
+      ? [["Individual follow-up", project.individualFollowUp] as [string, string]]
+      : []),
     ...(project.institution
       ? [["Institution", project.institution] as [string, string]]
       : []),
@@ -67,9 +70,9 @@ export default async function ProjectPage({
     <>
       <ProjectHero project={project} meta={meta} />
       <ProjectBody nav={templateSections.map((s) => ({ id: s.id, label: s.heading }))}>
-        <div className="space-y-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
+        <div className="space-y-3 rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--surface)] p-5">
           <SoonBadge />
-          <p className="text-lg text-[var(--ink)]">
+          <p className="text-[17px] text-[var(--ink)]">
             This project page is in progress.
           </p>
           {project.links && Object.values(project.links).some(Boolean) && (
@@ -97,7 +100,7 @@ export default async function ProjectPage({
                       href={(link as { href: string }).href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[var(--accent)] underline hover:no-underline"
+                      className="prose-link"
                     >
                       {(link as { label: string }).label}
                     </a>
@@ -111,7 +114,7 @@ export default async function ProjectPage({
               Related article:{" "}
               <Link
                 href={`/research/${project.relatedResearch[0]}`}
-                className="text-[var(--accent)] underline hover:no-underline"
+                className="prose-link"
               >
                 Read the research article →
               </Link>
