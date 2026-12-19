@@ -79,14 +79,6 @@ export default function RootLayout({
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="mailto:redacted@example.invalid"
-                  className="inline-flex min-h-8 items-center underline-offset-4 hover:text-[var(--ink)] hover:underline"
-                >
-                  Email
-                </a>
-              </li>
             </ul>
           </div>
         </footer>

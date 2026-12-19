@@ -3,7 +3,7 @@ import { education } from "@/lib/education";
 import { EducationList } from "@/components/entries";
 import { SectionHeader, TagList } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/Button";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/icons";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   title: "About",
@@ -218,11 +218,9 @@ export default function About() {
               problems.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <ButtonLink href="mailto:redacted@example.invalid" variant="primary" icon={<MailIcon />}>
-                Email
-              </ButtonLink>
               <ButtonLink
                 href="https://www.linkedin.com/in/maria-jesus-ho/?locale=en-US"
+                variant="primary"
                 icon={<LinkedInIcon />}
               >
                 LinkedIn

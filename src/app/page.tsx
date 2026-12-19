@@ -4,7 +4,7 @@ import { research } from "@/lib/research";
 import { getPublishedCaseStudies } from "@/lib/case-studies";
 import { education } from "@/lib/education";
 import { ButtonLink } from "@/components/ui/Button";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/icons";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { SectionHeader } from "@/components/ui/layout";
 import {
   ArticleList,
@@ -63,10 +63,6 @@ export default function Home() {
                   LinkedIn
                 </ButtonLink>
               </div>
-              <a href="mailto:redacted@example.invalid" className="text-link min-h-11">
-                <MailIcon size={15} />
-                Contact
-              </a>
             </div>
           </div>
 
@@ -149,11 +145,11 @@ export default function Home() {
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <ButtonLink
-              href="mailto:redacted@example.invalid"
+              href="https://www.linkedin.com/in/maria-jesus-ho/?locale=en-US"
               variant="primary"
-              icon={<MailIcon />}
+              icon={<LinkedInIcon />}
             >
-              Get in touch
+              Connect on LinkedIn
             </ButtonLink>
             <ButtonLink href="/about">About me</ButtonLink>
           </div>
