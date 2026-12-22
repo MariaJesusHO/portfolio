@@ -8,7 +8,7 @@ import { FacilitaEcosystemDiagram } from "@/components/FacilitaEcosystemDiagram"
 export const metadata: Metadata = {
   title: "Facilita Perú",
   description:
-    "Case study: UX/UI design of Facilita Perú, a shared platform that lets Peruvian public entities digitise their services and citizens complete them online (2021–2023).",
+    "Case study: interface design of Facilita Perú, a shared platform that lets Peruvian public entities digitise their services and citizens complete them online (2021–2023).",
 };
 
 const nav = [
@@ -48,8 +48,8 @@ export default function FacilitaPeruPage() {
 
   const meta: [string, string][] = [
     ["Timeline", cs.period],
-    ["Role", "UX/UI Designer"],
-    ["Collaboration", "With Sergio Mitsunaga (UX Designer), product and engineering"],
+    ["Role", "Senior UI Designer (Freelance)"],
+    ["Collaboration", "With Sergio Mitsunaga (UX research lead), product and engineering"],
     ["Domain", "Civic tech · GovTech"],
   ];
 
@@ -74,9 +74,11 @@ export default function FacilitaPeruPage() {
             (SGTD) of the Presidency of the Council of Ministers and is part of
             Gob.pe (<Ext href={SOURCES.about}>official description</Ext>,{" "}
             <Ext href={SOURCES.history}>history</Ext>). I joined in 2021 and
-            worked on it until 2023 as a UX/UI designer, designing several of
-            its modules with <strong>Sergio Mitsunaga</strong>, UX Designer, and
-            the wider product and engineering team.
+            worked on it until 2023 as a Senior UI Designer (freelance),
+            responsible for the interface design of several of its modules.
+            <strong>Sergio Mitsunaga</strong> led the UX research; we worked
+            together on interpreting its findings, alongside the wider product
+            and engineering team.
           </P>
         </Section>
 
@@ -267,24 +269,24 @@ export default function FacilitaPeruPage() {
           <KeyList
             items={[
               {
-                term: "Module design",
+                term: "Interface design",
                 detail:
-                  "Designed the interfaces and administrative flows of several modules for public servants, and the citizen-facing screens that go with them, from first proposal to handoff.",
+                  "My main responsibility: the interfaces and administrative flows of several modules for public servants, and the citizen-facing screens that go with them, from first proposal to handoff.",
               },
               {
-                term: "Reusable components",
+                term: "Design system",
                 detail:
-                  "Worked on the shared components and visual language: Peruvian red and institutional blue, Roboto for legibility across devices, and illustrated icons as communication aids for people with varied digital experience.",
+                  "Contributed to the government's design system, working on its shared components and visual language: Peruvian red and institutional blue, Roboto for legibility across devices, and illustrated icons as communication aids for people with varied digital experience.",
               },
               {
-                term: "Research and testing",
+                term: "From research to design",
                 detail:
-                  "Took notes in user interviews and turned the findings, together with usability tests, into design changes such as those described above.",
+                  "Sergio Mitsunaga led the UX research. I took notes in user interviews, and together we interpreted the findings and usability tests and translated them into design decisions such as those described above.",
               },
               {
                 term: "Collaboration",
                 detail:
-                  "Shared the design work with Sergio Mitsunaga, UX Designer, and worked with the Product Owner on scope and with engineering on handoff.",
+                  "Worked with Sergio Mitsunaga on research-informed design decisions, with the Product Owner on scope and with engineering on handoff.",
               },
             ]}
           />

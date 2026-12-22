@@ -33,7 +33,7 @@ export default function ReFoodPage() {
   const meta: [string, string][] = [
     ["Year", "2026"],
     ["Context", "Academic"],
-    ["Collaboration", "Individual (published React prototype)"],
+    ["Collaboration", "React prototype built individually, for a group course"],
     ["Role", "UX Engineer — research, design system, front-end prototype"],
     ["Course", "Diseño y Tecnologías UX"],
     ["Institution", "Universidad Peruana de Ciencias Aplicadas (UPC)"],
@@ -257,6 +257,20 @@ export default function ReFoodPage() {
               the consumer assistant, answers with rules over the local
               catalogue and orders. Both illustrate the intended experience;
               neither is a trained AI model.
+            </p>
+          </Callout>
+          <Callout label="Later: a full-stack implementation">
+            <p>
+              This page and its demo show the simulated React prototype. In a
+              later course, Desarrollo para Entorno Web (UPC, 2026), a team
+              rebuilt ReFood as a collaborative full-stack implementation: an
+              Angular front end and a REST API on AWS (API Gateway and Lambda),
+              with data in Microsoft SQL Server on Amazon RDS. I was Product
+              Owner and a developer: I built consumer-facing features and
+              configured the AWS backend services and their integrations,
+              including rebuilding the environment when it was lost. That
+              version lives in a private team repository and is not published
+              here.
             </p>
           </Callout>
         </Section>

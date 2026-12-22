@@ -7,7 +7,7 @@ import path from "node:path";
  * getCv() returns null and the action is hidden.
  */
 export const CV_PUBLIC_PATH = "/cv.pdf";
-export const CV_DOWNLOAD_NAME = "Maria-Jesus-Huaccha-Academic-CV.pdf";
+export const CV_DOWNLOAD_NAME = "Maria-Jesus-Huaccha-CV.pdf";
 
 export type CvInfo = { href: string; fileName: string; sizeLabel: string };
 

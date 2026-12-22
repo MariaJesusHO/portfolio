@@ -285,7 +285,7 @@ export const projects: Project[] = [
     institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
     programme: "Diseño y Tecnologías UX · Systems Engineering · 2026",
     confidentialityNote:
-      "Academic prototype developed for Diseño y Tecnologías UX, Systems Engineering, UPC, 2026-1. There is no backend and no real transactions: all data is simulated, and the demand forecasts and the Refi assistant are rule-based simulations, not trained AI models. The published React prototype was developed individually; a later collaborative full-stack version in Angular, for another course, is not covered here.",
+      "Academic prototype developed for Diseño y Tecnologías UX, Systems Engineering, UPC, 2026-1. There is no backend and no real transactions: all data is simulated, and the demand forecasts and the Refi assistant are rule-based simulations, not trained AI models. The published React prototype was developed individually for a group course. A later collaborative full-stack implementation (Angular and AWS) is summarised on this page but not published.",
   },
 
   // ── Draft — not shown publicly ────────────────────────────────────────────

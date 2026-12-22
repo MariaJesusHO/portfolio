@@ -36,7 +36,7 @@ export const caseStudies: CaseStudy[] = [
     tagline:
       "The Peruvian State's shared platform for digital requests: public entities digitise their services on it, and citizens complete them online.",
     period: "2021–2023",
-    role: "UX/UI Designer, with Sergio Mitsunaga and the product team",
+    role: "Senior UI Designer (Freelance); UX research led by Sergio Mitsunaga",
     tags: ["Civic tech", "Service design", "GovTech"],
     links: [
       { label: "About Facilita (gob.pe)", href: "https://www.gob.pe/55008-que-es-facilita-peru" },

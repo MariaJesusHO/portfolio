@@ -4,6 +4,12 @@ import "./globals.css";
 import BackToTop from "@/components/BackToTop";
 import SiteHeader from "@/components/SiteHeader";
 import { getCv } from "@/lib/cv";
+import { SITE_URL, getSocialCover } from "@/lib/social";
+
+const socialCover = getSocialCover();
+const siteTitle = "Maria Jesus Huaccha | Systems Engineering & Artificial Intelligence";
+const siteDescription =
+  "Systems Engineering student developing expertise in artificial intelligence through reinforcement learning, machine learning and research projects, with professional experience as a Senior UX Designer.";
 
 // Applies the saved palette to <html> before first paint to avoid a flash.
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`;
@@ -25,16 +31,26 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Maria Jesus Huaccha | Systems Engineering & Artificial Intelligence",
+    default: siteTitle,
     template: "%s — Maria Jesus Huaccha",
   },
-  description:
-    "Systems Engineering student developing expertise in artificial intelligence through reinforcement learning, machine learning and research projects, with professional experience as a Senior UX Designer.",
+  description: siteDescription,
   openGraph: {
     type: "website",
     locale: "en_GB",
     siteName: "Maria Jesus Huaccha",
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    ...(socialCover && { images: [socialCover] }),
+  },
+  twitter: {
+    card: socialCover ? "summary_large_image" : "summary",
+    title: siteTitle,
+    description: siteDescription,
+    ...(socialCover && { images: [socialCover] }),
   },
 };
 
