@@ -15,7 +15,7 @@ const CANDIDATES = [
 ];
 
 export const SOCIAL_COVER_ALT =
-  "Maria Jesus Huaccha — Systems Engineering & Artificial Intelligence portfolio";
+  "María Jesús Huaccha — Systems Engineering & Applied AI. Illustration of a pixel-art duck on a grid path beside a dashboard and a robot.";
 
 export function getSocialCover() {
   const url = CANDIDATES.find(publicAssetExists);

@@ -25,7 +25,7 @@ The site uses Next.js App Router, React, TypeScript and Tailwind CSS. Vercel hos
 - [Research](src/lib/research.ts) and [case studies](src/lib/case-studies.ts) have separate collections so a project can link to a longer investigation.
 - Project figures live in `public/images/projects/<project>/` and come from the original notebooks and documents in each linked repository. Card illustrations are editorial, not charts: add a 16:9 file named after the project slug to `public/images/covers/` (for example `rl-delivery-optimisation.webp`) and the build picks it up through [`withCover`](src/lib/covers.ts).
 - Project cards use the short `cardTitle` and `cardSummary` when set; detail pages and metadata keep the full title and summary.
-- [Shared components](src/components) provide reusable interface elements. [Next.js configuration](next.config.ts) keeps older links working and redirects `/cv` to the public PDF when available. The CV's editable source and build steps are in [cv/](cv/README.md). The social sharing cover goes in `public/images/social-cover.png` (1200×630) and is added to the Open Graph and Twitter metadata at build time.
+- [Shared components](src/components) provide reusable interface elements. [Next.js configuration](next.config.ts) keeps older links working and redirects `/cv` to the public PDF when available. The CV's editable source and build steps are in [cv/](cv/README.md). The social sharing cover is `public/images/social-cover.jpg` (1200×630; PNG also works) and is added to the Open Graph and Twitter metadata at build time.
 
 ## Adding content
 
