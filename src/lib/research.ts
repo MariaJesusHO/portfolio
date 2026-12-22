@@ -18,12 +18,12 @@ export const research: ResearchPiece[] = [
     slug: "credit-card-default-prediction",
     title: "Credit Card Default Prediction & Risk Segmentation",
     summary:
-      "Comparing logistic regression, decision trees, neural networks and k-means clustering to predict credit card default on the UCI benchmark dataset — with analysis of model trade-offs, feature importance and risk segmentation by customer profile.",
+      "Do recurrent neural networks beat tree ensembles at predicting credit card default? Paired bootstrap tests said no; the decision threshold changed outcomes far more than the choice of model. Includes behavioural segmentation and a reproducibility audit.",
     date: "2026-11-01",
     kind: "Academic investigation",
     readingTime: "10 min read",
     institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
-    tags: ["Machine learning", "Credit risk", "Classification", "Clustering", "Python"],
+    tags: ["Machine learning", "Deep learning", "Credit risk", "Reproducibility", "Python"],
   },
   {
     slug: "reinforcement-learning-state-aliasing",
@@ -45,8 +45,8 @@ export const research: ResearchPiece[] = [
     readingTime: "9 min read",
     institution: "Oxford International Study Abroad Programme",
     authors: [
-      "Dante Hernandez Castellanos",
-      "Maria-Jesus Huaccha",
+      "Dante Hernández Castellanos",
+      "Maria Jesus Huaccha",
       "Omar Burgos Osorio",
     ],
     tags: ["Data visualisation", "Classification", "scikit-learn", "Python"],

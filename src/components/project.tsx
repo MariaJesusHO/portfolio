@@ -35,8 +35,8 @@ export function ProjectHero({
   const l = project.links ?? {};
   const links: DetailLink[] = [
     l.repository && { label: "GitHub", href: l.repository },
-    l.demo && { label: "Live demo", href: l.demo },
-    l.notebook && { label: "Notebook", href: l.notebook },
+    l.demo && { label: l.demoLabel ?? "Live demo", href: l.demo },
+    l.notebook && { label: l.notebookLabel ?? "Notebook", href: l.notebook },
     l.report && { label: "Report", href: l.report },
   ].filter(Boolean) as DetailLink[];
 

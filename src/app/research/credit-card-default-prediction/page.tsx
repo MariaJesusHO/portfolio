@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getResearch } from "@/lib/research";
-import { CaseBody, Section, StatCards, ImagePlaceholder, P } from "@/components/case-study";
-import { ArticleHero, Callout } from "@/components/article";
+import { CaseBody, Section, StatCards, Figure, P } from "@/components/case-study";
+import { ArticleHero, Callout, DataTable } from "@/components/article";
 
 const piece = getResearch("credit-card-default-prediction")!;
 
@@ -11,11 +12,12 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  { id: "problem", label: "The problem" },
-  { id: "dataset", label: "Dataset" },
-  { id: "models", label: "Models compared" },
-  { id: "results", label: "Results" },
-  { id: "segmentation", label: "Risk segmentation" },
+  { id: "question", label: "The question" },
+  { id: "design", label: "Experimental design" },
+  { id: "neural", label: "Do neural networks help?" },
+  { id: "robustness", label: "Robustness" },
+  { id: "temporal", label: "Temporal check" },
+  { id: "reproducibility", label: "Reproducibility audit" },
   { id: "discussion", label: "Discussion" },
 ];
 
@@ -26,206 +28,177 @@ export default function Page() {
         piece={piece}
         meta={[
           ["Dataset", "UCI Default of Credit Card Clients"],
-          ["Stack", "Python · scikit-learn · NumPy · pandas · Matplotlib"],
-          ["Paradigms", "Supervised · Unsupervised · Neural networks"],
+          ["Stack", "Python · scikit-learn · TensorFlow · pandas"],
+          ["Team", "Four-person academic research team"],
+        ]}
+        links={[
+          {
+            label: "Notebooks on GitHub",
+            href: "https://github.com/MariaJesusHO/credit-card-default-prediction",
+          },
+          {
+            label: "Reproducibility audit",
+            href: "https://github.com/MariaJesusHO/credit-card-default-prediction/blob/main/docs/reproducibility-audit.md",
+          },
         ]}
       />
 
       <CaseBody nav={sections}>
         <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
-          Credit default prediction sits at the intersection of machine
-          learning and financial risk management. This investigation compares
-          three modelling paradigms on the UCI benchmark dataset — logistic
-          regression, decision trees and a neural network for supervised
-          classification, and k-means clustering for unsupervised risk
-          segmentation — with the goal of understanding what each approach
-          reveals and what it trades away.
+          Recurrent networks can read six months of repayment history in order.
+          Does that make them better at predicting credit card default than a
+          well-tuned tree ensemble? In this study the answer was no, and the
+          decision threshold mattered more than the choice between
+          similarly scoring models. The project summary, segmentation results
+          and contributions are on the{" "}
+          <Link href="/projects/credit-card-default-prediction" className="prose-link">
+            project page
+          </Link>
+          .
         </p>
 
         <StatCards
           items={[
-            { value: "30,000", label: "credit card client records (Taiwan, 2005)" },
-            { value: "22.1%", label: "positive class — clients who defaulted next month" },
-            { value: "23", label: "features covering payment history, bill and payment amounts" },
+            { value: "6", label: "predictive models compared on one held-out test set" },
+            { value: "0 / 3", label: "neural networks with a significant ROC-AUC gain over Gradient Boosting" },
+            { value: "10", label: "extra train–test partitions for the robustness check" },
           ]}
         />
 
-        <Section id="problem" title="The problem">
+        <Section id="question" title="The question">
           <P>
-            A bank classifying every customer as low-risk achieves 78% accuracy
-            on this dataset — and misses every defaulter. Standard accuracy is
-            the wrong metric. The cost of a false negative (missed default) and
-            a false positive (rejected creditworthy customer) are asymmetric:
-            one becomes a non-performing loan, the other loses revenue and
-            damages the relationship.
+            Default prediction is an imbalanced problem with asymmetric costs:
+            a missed default becomes a non-performing loan, a false alarm turns
+            away a customer who would have paid. We asked three things: whether
+            deep architectures outperform tree-based models, how much the
+            decision threshold changes the balance between detection and false
+            alarms, and whether unsupervised segments carry risk signal without
+            using the labels.
           </P>
+        </Section>
+
+        <Section id="design" title="Experimental design">
           <P>
-            The right question is not which model is most accurate, but which
-            model minimises the cost of its errors given the operational
-            context. This required evaluating models on F1 score and ROC-AUC
-            alongside accuracy, with specific attention to recall on the
-            minority (defaulter) class.
+            The 30,000 records were cleaned to 29,601 (about 22.3% defaults)
+            and split 80/20 with stratification, giving 23,680 training and
+            5,921 test clients. Supervised models were tuned with five-fold
+            stratified cross-validation and class weighting. Thresholds were
+            selected from out-of-fold predictions, and each model was
+            evaluated once on the test set.
           </P>
+          <Figure
+            src="/images/projects/credit-card-default-prediction/metric-comparison.png"
+            width={1190}
+            height={490}
+            alt="Grouped bar chart comparing the decision tree, Random Forest and Gradient Boosting on precision, recall, F1, G-mean and ROC-AUC on the test set. The three models are within about 0.03 of each other on every metric; ROC-AUC is 0.76, 0.78 and 0.78."
+            caption="Test-set metrics for the supervised models at their selected thresholds."
+          />
+        </Section>
+
+        <Section id="neural" title="Do neural networks help?">
+          <P>
+            The MLP, LSTM and GRU were compared with Gradient Boosting using
+            paired bootstrap resampling of the same test set.
+          </P>
+          <DataTable
+            numeric
+            caption="Difference from Gradient Boosting (neural − GB), paired bootstrap, 95% confidence interval."
+            head={["Model", "Metric", "Difference", "95% CI"]}
+            rows={[
+              ["MLP", "ROC-AUC", "−0.0050", "−0.0113 to 0.0010"],
+              ["MLP", "AP", "−0.0153", "−0.0303 to −0.0008"],
+              ["LSTM", "ROC-AUC", "−0.0006", "−0.0066 to 0.0052"],
+              ["LSTM", "AP", "−0.0015", "−0.0138 to 0.0120"],
+              ["GRU", "ROC-AUC", "0.0027", "−0.0029 to 0.0080"],
+              ["GRU", "AP", "−0.0052", "−0.0173 to 0.0074"],
+            ]}
+          />
           <Callout>
-            A naive baseline predicting no default achieves 78% accuracy. Any
-            model that does not substantially outperform this on the positive
-            class is not useful — regardless of its headline accuracy number.
+            <p>
+              No neural architecture showed a significant ROC-AUC improvement.
+              The MLP&apos;s average precision was significantly lower; the
+              other differences were inconclusive. Inconclusive is not the same
+              as equivalent.
+            </p>
           </Callout>
         </Section>
 
-        <Section id="dataset" title="Dataset">
+        <Section id="robustness" title="Robustness across partitions">
           <P>
-            The UCI Default of Credit Card Clients dataset was collected in
-            Taiwan in 2005 and has become a standard benchmark for credit risk
-            research. Each record captures 23 features:
+            To check that the ranking was not an artefact of one split, the
+            models were retrained on ten additional train–test partitions.
+            Gradient Boosting averaged a ROC-AUC of 0.782 ± 0.005, the GRU
+            0.782 ± 0.004, the LSTM 0.781 ± 0.005 and the MLP 0.775 ± 0.005.
           </P>
-          <ul className="space-y-2 text-[var(--muted)]">
-            {[
-              ["Payment status (PAY_0 to PAY_6)", "Payment status for the previous 6 months — the strongest predictors."],
-              ["Bill amounts (BILL_AMT1–6)", "Statement balance for the previous 6 months."],
-              ["Previous payments (PAY_AMT1–6)", "Amount paid in the previous 6 months."],
-              ["Demographics", "Credit limit, gender, education, marital status, age."],
-            ].map(([term, desc]) => (
-              <li key={term} className="flex gap-3 leading-relaxed">
-                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                <span>
-                  <strong>{term}</strong> — {desc}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <P>
-            Before modelling, numerical features were standardised (zero mean,
-            unit variance) and categorical variables were verified as ordinal
-            or one-hot encoded where appropriate. The class imbalance (22% / 78%)
-            was left in place rather than resampled, so that model performance
-            on the natural distribution could be measured directly.
-          </P>
-          <ImagePlaceholder label="Feature distribution grid — payment status histograms and bill/payment amount distributions" />
+          <Figure
+            src="/images/projects/credit-card-default-prediction/robustness-10-splits.png"
+            width={1590}
+            height={370}
+            alt="Three strip plots of ROC-AUC, F1 and average precision for Gradient Boosting, MLP, LSTM and GRU across ten splits. Gradient Boosting, LSTM and GRU overlap; the MLP sits slightly lower on ROC-AUC and average precision."
+            caption="ROC-AUC, F1 and average precision across ten additional partitions. Neural thresholds were kept fixed, and overlapping partitions are not independent external validation."
+          />
         </Section>
 
-        <Section id="models" title="Models compared">
+        <Section id="temporal" title="An exploratory temporal check">
           <P>
-            Three supervised classifiers were trained and evaluated under
-            identical preprocessing and cross-validation conditions, so that
-            differences in performance reflect model capacity and inductive bias
-            rather than data handling.
+            As a first look at temporal transfer, models trained on an earlier
+            window predicted September repayment delays. Gradient Boosting
+            reached a ROC-AUC of 0.885 against 0.892 in the same-window
+            reference, and the MLP 0.874 against 0.873. For clients who were
+            current in August and developed a new delay, ROC-AUC fell to 0.760
+            and 0.732, with average precision of about 0.12.
           </P>
-          <div className="space-y-6">
-            <div>
-              <p className="font-medium text-[var(--ink)]">Logistic regression</p>
-              <P>
-                The interpretable baseline. Coefficients directly quantify each
-                feature&apos;s contribution to default probability — a property
-                that matters in a regulated domain where decisions must be
-                explainable. Payment history in recent months emerged as the
-                dominant predictor.
-              </P>
-            </div>
-            <div>
-              <p className="font-medium text-[var(--ink)]">Decision tree</p>
-              <P>
-                Explores non-linear decision boundaries and produces a
-                human-readable decision structure. Useful for identifying
-                threshold effects in payment behaviour — for example, the point
-                at which a payment delay pattern transitions from moderate to
-                high risk.
-              </P>
-            </div>
-            <div>
-              <p className="font-medium text-[var(--ink)]">Multi-layer perceptron (MLP)</p>
-              <P>
-                A neural network with hidden layers, trained to capture
-                non-linear interactions that the simpler models cannot represent.
-                The core question was whether increased capacity improved recall
-                on the positive class — and at what cost in interpretability.
-              </P>
-            </div>
-          </div>
-          <ImagePlaceholder label="Pipeline diagram — data preprocessing, train/validation split, model training, evaluation" />
+          <P>
+            This experiment predicts repayment delays, not the original default
+            target, so it is exploratory rather than external validation.
+          </P>
         </Section>
 
-        <Section id="results" title="Results">
+        <Section id="reproducibility" title="Reproducibility audit">
           <P>
-            Results are summarised qualitatively below; full metrics and
-            confusion matrices are available in the notebooks (to be published
-            on GitHub).
+            The original experiments ran in Google Colab. After the course, the
+            environment was reconstructed locally (Python 3.13, TensorFlow
+            2.21) and both notebooks were re-run and translated into English.
+            Dataset checkpoints matched exactly, and the decision tree and
+            Gradient Boosting matched the reported values to the original
+            three-decimal precision.
           </P>
+          <DataTable
+            numeric
+            caption="Selected test ROC-AUC values: original academic run vs local reproduction."
+            head={["Model", "Original", "Local"]}
+            rows={[
+              ["Decision Tree", "0.756", "0.7563"],
+              ["Random Forest", "0.775", "0.7804"],
+              ["Gradient Boosting", "0.778", "0.7778"],
+              ["MLP", "0.774", "0.773"],
+              ["LSTM", "0.777", "0.777"],
+              ["GRU", "0.779", "0.780"],
+            ]}
+          />
           <P>
-            Logistic regression was competitive with the more complex models
-            on F1 score for the positive class, while remaining fully
-            interpretable. The MLP achieved higher recall at the cost of
-            additional false positives — a trade-off that may be desirable
-            depending on the operational cost structure. The decision tree was
-            more sensitive to depth hyperparameters and showed greater variance
-            across folds.
+            Random Forest showed the largest difference, and exact partition
+            identity has yet to be verified. The local results broadly support
+            the original findings; independent replication and a full
+            methodological audit remain pending.
           </P>
-          <Callout>
-            Payment history in the most recent three months (PAY_0, PAY_2,
-            PAY_3) consistently emerged as the most informative features across
-            all three classifiers.
-          </Callout>
-          <ImagePlaceholder label="ROC curves for all three classifiers on the same axes — with AUC annotations" />
-        </Section>
-
-        <Section id="segmentation" title="Risk segmentation">
-          <P>
-            Independent of the supervised task, k-means clustering (k = 3) was
-            applied to identify natural customer segments by payment behaviour,
-            without using the default label during training.
-          </P>
-          <P>
-            The resulting clusters aligned with interpretable risk profiles:
-          </P>
-          <ul className="space-y-3 text-[var(--muted)]">
-            {[
-              ["Low-risk segment", "Consistent on-time payments, low revolving balances. Default rate well below dataset average."],
-              ["Moderate-risk segment", "Irregular payment patterns, some months delayed. Default rate near the dataset average — this is the actionable group for early intervention."],
-              ["High-risk segment", "Persistent multi-month payment delays. Default rate substantially above average."],
-            ].map(([label, desc]) => (
-              <li key={label} className="flex gap-3 leading-relaxed">
-                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                <span>
-                  <strong>{label}</strong> — {desc}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <P>
-            The moderate-risk cluster is the most strategically interesting:
-            these are customers whose trajectory is not yet determined. A timely
-            restructuring offer or payment reminder has a realistic chance of
-            changing the outcome. Classification identifies who will default;
-            segmentation identifies who you might still reach.
-          </P>
-          <ImagePlaceholder label="Cluster profiles — radar chart or heatmap of average feature values per cluster" />
         </Section>
 
         <Section id="discussion" title="Discussion">
           <P>
-            The clearest finding from this investigation is that model selection
-            in a high-stakes domain is not purely a performance question — it is
-            a deployment question. Logistic regression produces coefficients that
-            regulators and credit officers can audit. A neural network is a black
-            box that may outperform it on a held-out set while being unusable in
-            a jurisdiction that requires explainable credit decisions (such as
-            under the EU&apos;s GDPR right to explanation).
+            Extra architectural complexity did not buy measurable predictive
+            performance here, while it did add training cost and reduce
+            interpretability. Among models with similar scores, the operational
+            outcome was driven by the threshold: the same Gradient Boosting
+            model detected between 540 and 998 defaults depending on where the
+            cut-off was set.
           </P>
           <P>
-            The class imbalance also revealed a gap between aggregate metrics and
-            operational usefulness. Any reported accuracy above 78% must be
-            interrogated: how much of that is simply predicting the majority class?
-            In credit risk, optimising for precision-recall on the minority class
-            is more aligned with the actual business objective than optimising
-            for overall accuracy.
-          </P>
-          <P>
-            The unsupervised segmentation exercise reinforced a broader point:
-            the labels we train on constrain what we can see. A model trained
-            to predict a binary outcome produces a risk score, not an
-            understanding of the population. Combining supervised prediction
-            with unsupervised structure discovery surfaces insights that neither
-            approach produces alone.
+            Model selection should weigh statistical evidence, computational
+            cost and the consequences of each type of error, and thresholds
+            need monitoring and recalibration when the population changes.
+            Calibration and fairness were outside the scope of this study and
+            would come before any real deployment.
           </P>
         </Section>
       </CaseBody>

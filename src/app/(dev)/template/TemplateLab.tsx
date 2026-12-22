@@ -68,7 +68,7 @@ function Hero() {
     <section className="mx-auto max-w-6xl px-6 pt-28 pb-24">
       <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
         Hi — I&apos;m{" "}
-        <span className="text-[var(--accent)]">Maria-Jesus</span>, a UX designer
+        <span className="text-[var(--accent)]">Maria Jesus</span>, a UX designer
         becoming a systems engineer.
       </h1>
       <div className="mt-8 max-w-2xl space-y-1 text-lg text-[var(--muted)] sm:text-xl">

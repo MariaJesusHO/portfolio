@@ -3,6 +3,7 @@ import { getProject } from "@/lib/projects";
 import { ProjectHero, ProjectBody } from "@/components/project";
 import { Section } from "@/components/case-study";
 import { Callout, KeyList } from "@/components/article";
+import { UxFlowDiagram } from "@/components/UxFlowDiagram";
 
 const project = getProject("multi-agent-ux-flow")!;
 
@@ -12,18 +13,25 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  { id: "overview", label: "Overview" },
-  { id: "architecture", label: "Workflow architecture" },
+  { id: "problem", label: "Why it exists" },
+  { id: "architecture", label: "Architecture" },
+  { id: "rules", label: "Governance & quality" },
+  { id: "applied", label: "Applied example" },
   { id: "distinction", label: "What this is — and isn't" },
   { id: "contributions", label: "My contributions" },
 ];
+
+const code =
+  "rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]";
 
 export default function MultiAgentUXFlowPage() {
   const meta: [string, string][] = [
     ["Year", "2026"],
     ["Context", "Independent"],
     ["Collaboration", "Individual"],
-    ["Stack", "Python · TypeScript · React · Claude Code"],
+    ["Runs in", "Claude Code"],
+    ["Built with", "Agent and skill specifications · Bash setup scripts"],
+    ["Targets", "React / TypeScript repositories"],
   ];
 
   return (
@@ -32,112 +40,130 @@ export default function MultiAgentUXFlowPage() {
 
       <ProjectBody nav={sections}>
         <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
-          An LLM-assisted engineering workflow that coordinates specialised
-          agents to generate, validate and integrate React/TypeScript UI
-          components — with explicit human review gates at critical decision
-          points. This is not a machine learning project; it is a workflow
-          engineering project that uses language models as orchestrated tools.
+          I built a workflow that helps AI agents turn product requirements and
+          design references into React interfaces. It brings a UX
+          designer&apos;s habits into the loop: understand the context first,
+          reuse before creating, check accessibility, and document every
+          decision.
         </p>
 
         {/* 1 */}
-        <Section id="overview" title="Overview">
+        <Section id="problem" title="Why it exists">
           <p className="leading-relaxed text-[var(--muted)]">
-            The workflow was developed to address a specific problem in
-            AI-assisted UI engineering: generating components quickly is easy;
-            generating components that are consistent, accessible and
-            human-reviewed is not. The pipeline coordinates multiple specialised
-            agents with clearly defined scopes, connecting their outputs through
-            structured handoffs and validation steps.
+            AI coding tools generate UI quickly, but without product context,
+            component governance, accessibility checks and delivery rules they
+            tend to duplicate components, drift from the design system and
+            produce code that needs a second pass. UX Engineering Flow adds
+            that missing human-centred layer. It is not tied to one product:
+            the agents, skills and templates install into any React/TypeScript
+            repository, configured per project in{" "}
+            <code className={code}>.agent/component-inventory.json</code>.
           </p>
           <p className="leading-relaxed text-[var(--muted)]">
-            The repository{" "}
-            <a
-              href="https://github.com/MariaJesusHO/ai-ux-engineering"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="prose-link"
-            >
-              ai-ux-engineering ↗
-            </a>{" "}
-            contains the agent specifications, workflow diagrams, component
-            governance rules and documentation.
+            Any input is a valid start: a Jira ticket, a Figma file, a Drive
+            document, a typed idea or a spoken explanation. With no context at
+            all, the first agent asks five focused discovery questions instead
+            of requiring formal documentation.
           </p>
         </Section>
 
         {/* 2 */}
-        <Section id="architecture" title="Workflow architecture">
+        <Section id="architecture" title="Architecture">
           <p className="leading-relaxed text-[var(--muted)]">
-            The pipeline has four stages:
+            An orchestrator agent runs an eleven-step pipeline (steps 0–10)
+            through five specialised agents and three reusable skills. Each
+            stage hands a written artefact to the next.
           </p>
+          <UxFlowDiagram />
+        </Section>
+
+        {/* 3 */}
+        <Section id="rules" title="Governance and quality">
           <KeyList
             items={[
               {
-                term: "Context intake.",
+                term: "Reuse before creating.",
                 detail:
-                  "A structured briefing stage that captures component requirements, design tokens, accessibility constraints and reuse candidates before any generation begins. This prevents the most common failure mode: an agent that generates plausible-looking output for the wrong problem.",
+                  "Agent 2 searches design-system primitives, then shared components, then feature components. New components default to the feature folder and are promoted to shared only when two or more features use them, they hold no business logic and their props are generic.",
               },
               {
-                term: "Component generation.",
+                term: "No hard-coded design values.",
                 detail:
-                  "A generation agent produces a React/TypeScript component against the brief, using existing design tokens and established patterns from the codebase rather than inventing new styling.",
+                  "Spacing, colour, typography, radius and elevation must come from the project's tokens.",
               },
               {
-                term: "Validation.",
+                term: "Quality checks.",
                 detail:
-                  "An independent validation agent checks the output against: type correctness, accessibility requirements (ARIA labels, keyboard navigation), design system consistency and test coverage. Failures are returned as structured diffs, not prose.",
+                  "Agent 4 runs accessibility (keyboard, focus, semantics, labels, contrast, ARIA, motion, touch targets), visual, code-quality and documentation checklists, including build, lint and TypeScript.",
               },
               {
-                term: "Human review gate.",
+                term: "Bounded review loop.",
                 detail:
-                  "No component enters the codebase without explicit human review. The human gate is not an optional step — it is a structural constraint of the pipeline, not a fallback for when agents disagree.",
+                  "A BLOCKED verdict sends the work back to implementation. After three blocked cycles the orchestrator escalates to the user instead of looping.",
+              },
+              {
+                term: "Human checkpoints.",
+                detail:
+                  "The orchestrator pauses for the user after the component strategy and after implementation. Both gates are advisory and can be skipped in fast-iteration mode.",
+              },
+              {
+                term: "Ratchet principle.",
+                detail:
+                  "When the pipeline catches a real defect, it fixes it and adds a guardrail so the same class of defect is caught next time. The pipeline only gets stricter.",
               },
             ]}
           />
         </Section>
 
-        {/* 3 */}
-        <Section id="distinction" title="What this is — and isn&apos;t">
-          <Callout label="Important distinction">
-            <p>
-              This project involves <strong>orchestrating</strong> language
-              models as tools within a workflow. It does not involve training,
-              fine-tuning or evaluating machine learning models. The agents
-              called in this pipeline are pre-trained LLMs accessed through an
-              API — not models I trained. The engineering work here is in the
-              workflow design, agent specification, handoff protocols and
-              validation logic.
-            </p>
-          </Callout>
+        {/* 4 */}
+        <Section id="applied" title="Applied example">
           <p className="leading-relaxed text-[var(--muted)]">
-            This distinction matters because agentic AI and machine learning
-            engineering are different disciplines. This project demonstrates the
-            former — the design of multi-agent systems — rather than the latter.
+            The repository documents the flow applied end to end: an analytics
+            tab for an accounts-receivable module in a fintech portfolio
+            prototype, starting from a rough spoken idea with no ticket and no
+            Figma file, through discovery questions, a Context Brief and
+            component decisions, to delivery. A second worked example walks a
+            filter bar from idea to pull request.
           </p>
         </Section>
 
-        {/* 4 */}
+        {/* 5 */}
+        <Section id="distinction" title="What this is — and isn&apos;t">
+          <Callout label="Important distinction">
+            <p>
+              This project <strong>orchestrates</strong> a pre-trained language
+              model through agent and skill specifications. It does not
+              train, fine-tune or evaluate machine learning models. The
+              engineering work is in the workflow design, the agent
+              responsibilities and handoff artefacts, and the governance and
+              quality rules.
+            </p>
+          </Callout>
+        </Section>
+
+        {/* 6 */}
         <Section id="contributions" title="My contributions">
           <KeyList
             items={[
               {
                 term: "Workflow design.",
                 detail:
-                  "Defined the stage boundaries, agent responsibilities, handoff contracts and human review requirements for the pipeline.",
+                  "Defined the pipeline steps, the agent boundaries, the handoff artefacts and the checkpoints.",
               },
               {
-                term: "Agent specifications.",
+                term: "Agents and skills.",
                 detail:
-                  "Wrote structured specifications for each agent, including scope constraints, output format requirements and failure modes.",
+                  "Wrote the orchestrator, the five agent specifications and the three skills, including scope, outputs and error handling.",
               },
               {
-                term: "Validation logic.",
+                term: "Templates and setup.",
                 detail:
-                  "Designed the validation stage to return structured, actionable diffs rather than unstructured error messages, enabling downstream agents to act on the output.",
+                  "Created the pre-implementation gate, QA templates and the setup scripts that install the flow into a target repository.",
               },
               {
                 term: "Documentation.",
                 detail:
-                  "Wrote the workflow documentation, pipeline diagrams and governance rules in the repository.",
+                  "Wrote the README, the master contract, the component decision log template and the worked examples.",
               },
             ]}
           />

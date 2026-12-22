@@ -48,7 +48,7 @@ const sections = [
     id: "solution",
     heading: "The solution",
     placeholder:
-      "What shipped or was built, with reconstructed artifacts and screenshots labeled as such where originals are confidential.",
+      "What shipped or was built, with reconstructed artefacts and screenshots labelled as such where originals are confidential.",
   },
   {
     id: "outcome",

@@ -26,15 +26,15 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Maria-Jesus Huaccha | Systems Engineering & Applied AI",
-    template: "%s — Maria-Jesus Huaccha",
+    default: "Maria Jesus Huaccha | Systems Engineering & Artificial Intelligence",
+    template: "%s — Maria Jesus Huaccha",
   },
   description:
-    "Systems Engineering student and Product & UX Designer developing technical expertise in artificial intelligence, machine learning and intelligent systems.",
+    "Systems Engineering student developing expertise in artificial intelligence through reinforcement learning, machine learning and research projects, with professional experience as a Senior UX Designer.",
   openGraph: {
     type: "website",
     locale: "en_GB",
-    siteName: "Maria-Jesus Huaccha",
+    siteName: "Maria Jesus Huaccha",
   },
 };
 
@@ -61,7 +61,7 @@ export default function RootLayout({
         </main>
         <footer className="border-t border-[var(--line)]">
           <div className="container-page flex flex-col gap-3 py-6 text-sm text-[var(--faint)] sm:flex-row sm:items-center sm:justify-between">
-            <span>© {new Date().getFullYear()} Maria-Jesus Huaccha</span>
+            <span>© {new Date().getFullYear()} Maria Jesus Huaccha</span>
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
               {[
                 ["LinkedIn", "https://www.linkedin.com/in/maria-jesus-ho/?locale=en-US"],

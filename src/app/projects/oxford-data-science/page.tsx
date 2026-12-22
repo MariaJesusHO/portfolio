@@ -42,7 +42,7 @@ export default function OxfordDataSciencePage() {
           2026): two self-contained studies using real datasets. Part 1
           visualised the Linnerud exercise/physiology dataset. Part 2 compared
           supervised classifiers on the Wine dataset, with feature scaling and
-          cross-validation. A group project with Dante Hernandez Castellanos and
+          cross-validation. A group project with Dante Hernández Castellanos and
           Omar Burgos Osorio.
         </p>
 
@@ -154,16 +154,26 @@ export default function OxfordDataSciencePage() {
         {/* 5 */}
         <Section id="full-article" title="Full investigation">
           <p className="leading-relaxed text-[var(--muted)]">
-            The complete write-up — including all figures, correlation analysis,
-            confusion matrices and a full methods discussion — is in the
-            companion research article.
+            The companion research article covers the correlation analysis,
+            model comparison and discussion. The original group report, with
+            every figure and the full code, is available as a PDF.
           </p>
-          <Link
-            href="/research/oxford-data-science-final"
-            className="btn btn-primary"
-          >
-            Read: Data Analysis — Visualisation & Classification →
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/research/oxford-data-science-final"
+              className="btn btn-primary"
+            >
+              Read the full investigation →
+            </Link>
+            <a
+              href="/docs/oxford-data-science-final.pdf"
+              className="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Original report (PDF)
+            </a>
+          </div>
         </Section>
       </ProjectBody>
     </>

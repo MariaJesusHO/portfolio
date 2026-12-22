@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withCover } from "@/lib/covers";
 import { getFeaturedProjects } from "@/lib/projects";
 import { research } from "@/lib/research";
 import { getPublishedCaseStudies } from "@/lib/case-studies";
@@ -14,21 +15,21 @@ import {
 } from "@/components/entries";
 
 export const metadata: Metadata = {
-  title: "Maria-Jesus Huaccha | Systems Engineering & Applied AI",
+  title: "Maria Jesus Huaccha | Systems Engineering & Artificial Intelligence",
   description:
-    "Systems Engineering student and Product & UX Designer developing technical expertise in artificial intelligence, machine learning and intelligent systems.",
+    "Systems Engineering student developing expertise in artificial intelligence through reinforcement learning, machine learning and research projects, with professional experience as a Senior UX Designer.",
 };
 
 /* Academic summary. Verified facts only (mirrors About and the CV); holds
    the academic detail so the intro paragraph doesn't repeat it. */
 const glance: [string, string][] = [
   ["Studying", "Systems Engineering, UPC — expected 2028"],
-  ["Summer school", "Data Science with Python, Oxford — A+ (Outstanding)"],
-  ["Winter school", "Introduction to Reinforcement Learning, UPC"],
+  ["Recent training", "Reinforcement Learning, UPC Winter School · Data Science with Python, Oxford"],
+  ["Professional experience", "Senior UX Designer, since 2018"],
 ];
 
 export default function Home() {
-  const featuredProjects = getFeaturedProjects();
+  const featuredProjects = getFeaturedProjects().map(withCover);
 
   return (
     <>
@@ -36,16 +37,19 @@ export default function Home() {
       <section className="container-page pt-12 pb-12 sm:pt-16 sm:pb-14">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <div>
-            <p className="eyebrow">Systems Engineering · Applied AI</p>
+            <p className="eyebrow">Systems Engineering · Artificial Intelligence</p>
             <h1 className="t-hero mt-4 max-w-[22ch]">
-              Exploring how intelligent systems{" "}
-              <span className="text-[var(--accent)]">learn, reason</span> and
-              make decisions.
+              What does a learning agent{" "}
+              <span className="text-[var(--accent)]">need to know</span> to
+              make a good decision?
             </h1>
             <p className="t-lead mt-5 max-w-[60ch]">
-              I&apos;m Maje, an experienced Product &amp; UX Designer
-              developing technical expertise in artificial intelligence,
-              machine learning and intelligent systems.
+              I&apos;m Maje, a Systems Engineering student developing
+              expertise in artificial intelligence, with substantial
+              professional experience as a Senior UX Designer. In design, I
+              often ask what someone needs to know to make a good decision.
+              Lately, I&apos;ve been asking the same question about learning
+              agents.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
               <div className="flex flex-wrap gap-3">
@@ -87,7 +91,7 @@ export default function Home() {
         <div className="container-page">
           <SectionHeader
             id="projects-h"
-            title="Selected technical projects"
+            title="Selected projects"
             action={{ href: "/projects", label: "View all projects" }}
           />
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

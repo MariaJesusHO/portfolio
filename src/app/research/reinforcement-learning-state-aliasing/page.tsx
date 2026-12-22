@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getResearch } from "@/lib/research";
-import { CaseBody, Section, StatCards, ImagePlaceholder } from "@/components/case-study";
+import { CaseBody, Section, StatCards, Figure } from "@/components/case-study";
 import { ArticleHero, DataTable, Callout, KeyList } from "@/components/article";
 
 const piece = getResearch("reinforcement-learning-state-aliasing")!;
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const sections = [
   { id: "problem", label: "The delivery problem" },
-  { id: "mdp", label: "Formalizing the task" },
+  { id: "mdp", label: "Formalising the task" },
   { id: "reference", label: "An optimal reference" },
   { id: "plateau", label: "The plateau" },
   { id: "diagnosis", label: "Diagnosing it" },
@@ -37,6 +37,8 @@ export default function Page() {
             label: "Read the original PDF",
             href: "/docs/reinforcement-learning-state-aliasing.pdf",
           },
+          { label: "Code & notebook", href: "https://github.com/MariaJesusHO/gridrider" },
+          { label: "GridRider project", href: "/projects/rl-delivery-optimisation" },
         ]}
       />
 
@@ -53,7 +55,7 @@ export default function Page() {
         <StatCards
           items={[
             { value: "≈ 22.85", label: "Return the agent plateaued at (of a 28.21 ceiling)" },
-            { value: "5.36", label: "Points below the correct benchmark — not the ~2.5 it first looked like" },
+            { value: "5.37", label: "Points below the correct benchmark — not the ~2.5 it first looked like" },
             { value: "8 / 56", label: "Layouts the compact policy solved optimally" },
           ]}
         />
@@ -79,9 +81,9 @@ export default function Page() {
         </Section>
 
         {/* 2 ─────────────────────────────────────────────────────────────── */}
-        <Section id="mdp" title="Formalizing the task as an MDP">
+        <Section id="mdp" title="Formalising the task as an MDP">
           <p className="leading-relaxed text-[var(--muted)]">
-            To hand the problem to an algorithm, I formalized it as a Markov
+            To hand the problem to an algorithm, I formalised it as a Markov
             Decision Process. The main configuration is a 3×3 grid — small enough
             that <strong>every value can be checked by hand</strong>, which made
             each program output a testable prediction.
@@ -109,9 +111,12 @@ export default function Page() {
             sweeps to an optimal value of <strong>25.01</strong> at the start
             state.
           </p>
-          <ImagePlaceholder
-            label="Fig. 1 — Optimal policy (arrows) and V* values from value iteration, both phases of the episode"
-            ratio="16 / 7"
+          <Figure
+            src="/images/projects/gridrider/optimal-policy.png"
+            width={1440}
+            height={740}
+            alt="Two 3×3 grids showing the optimal policy as arrows and the optimal state values V* in each cell. Phase 0 leads to the pickup P1 at the bottom-left; phase 1 leads to the delivery D1 at the top-right. The start cell coincides with the obstacle."
+            caption="Fig. 1 — Optimal policy (arrows) and V* from value iteration for the fixed layout P1 = (2,0), D1 = (0,2), γ = 0.99."
           />
           <p className="leading-relaxed text-[var(--muted)]">
             That number is derivable by hand. Following the optimal policy —
@@ -122,7 +127,7 @@ export default function Page() {
           <Callout label="A distinction that mattered later">
             <p>
               25.01 is the optimum for <em>one fixed layout</em> (P1 = (2,0),
-              D1 = (0,2)). But the Q-learning runs randomize P1 and D1 every
+              D1 = (0,2)). But the Q-learning runs randomise P1 and D1 every
               episode — so the correct benchmark has to change too. That is
               exactly what tripped up the analysis.
             </p>
@@ -140,16 +145,23 @@ export default function Page() {
             between episodes 200 and 500, then flattens for the remaining ~2,500.
           </p>
           <p className="leading-relaxed text-[var(--muted)]">
-            Because P1 and D1 are randomized, three references must not be mixed
+            Because P1 and D1 are randomised, three references must not be mixed
             up: <strong>25.01</strong> (the fixed-layout optimum),{" "}
             <strong>27.64</strong> (mean discounted V* across all 56 valid
             layouts), and <strong>28.21</strong> (mean optimal{" "}
             <em>undiscounted</em> return — the right ceiling, since episode
             returns are accumulated without discounting). Against the correct
             reference, the agent is not 2.5 points short. It is{" "}
-            <strong>5.36 points</strong> below the ceiling — and that gap never
+            <strong>5.37 points</strong> below the ceiling — and that gap never
             closed.
           </p>
+          <Figure
+            src="/images/projects/gridrider/learning-curves.png"
+            width={1198}
+            height={468}
+            alt="Two line charts over 3,000 episodes. Left: reward per episode; the full-state agent rises to the dashed ceiling of about 28.2 while the compact-state agent flattens around 23. Right: steps per episode; the full-state agent settles near 4 steps and the compact agent near 9."
+            caption="Fig. 2 — Learning curves for the compact and full state representations (single seed, 50-episode moving average). Dashed line: mean optimal return, 28.2."
+          />
           <Callout>
             <p>
               A flat learning curve does not necessarily mean the agent needs
@@ -166,12 +178,12 @@ export default function Page() {
             suggestion — the learning rate. The experiment I built to test α
             became the one that revealed the real issue, because it had a{" "}
             <strong>control condition</strong>: the same setup run with{" "}
-            <em>fixed</em> targets vs <em>randomized</em> targets.
+            <em>fixed</em> targets vs <em>randomised</em> targets.
           </p>
           <DataTable
             numeric
             caption="Table 2 — Sensitivity to α. Ten seeds per condition; average return over the final 100 episodes."
-            head={["α", "Randomized targets", "Fixed targets"]}
+            head={["α", "Randomised targets", "Fixed targets"]}
             rows={[
               ["0.01", "22.87 ± 0.34", "25.54 ± 0.16"],
               ["0.10", "22.85 ± 0.36", "25.51 ± 0.16"],
@@ -180,12 +192,15 @@ export default function Page() {
               ["1.00", "−89.11 ± 16.18", "25.55 ± 0.17"],
             ]}
           />
-          <ImagePlaceholder
-            label="Fig. 2 — Average return vs α, randomized vs fixed targets (mean ± s.d., 10 seeds)"
-            ratio="16 / 8"
+          <Figure
+            src="/images/projects/gridrider/alpha-sensitivity.png"
+            width={1120}
+            height={600}
+            alt="Bar chart of average reward over the last 100 episodes for learning rates 0.01, 0.1, 0.5, 0.9 and 1.0. With fixed targets every α stays near 25.5. With randomised targets the return is about 23 for small α and falls to about −4, −35 and −89 as α grows, with large error bars."
+            caption="Fig. 3 — Sensitivity to α under randomised (aliased) and fixed (stationary) targets; mean ± s.d. over 10 seeds."
           />
           <p className="leading-relaxed text-[var(--muted)]">
-            Read alone, the randomized column says &ldquo;large α is bad&rdquo; —
+            Read alone, the randomised column says &ldquo;large α is bad&rdquo; —
             true but superficial. The control column says something deeper:{" "}
             <strong>once the environment is stationary, α barely matters</strong>{" "}
             across the whole range. If α were the cause of the plateau, it would
@@ -236,7 +251,7 @@ export default function Page() {
           </p>
           <DataTable
             numeric
-            caption="Table 3 — Effect of the state representation. Ten seeds, randomized targets, 3,000 episodes."
+            caption="Table 3 — Effect of the state representation. Ten seeds, randomised targets, 3,000 episodes."
             head={["State representation", "Visited state keys", "Avg. return (final 100)"]}
             rows={[
               ["(row, col, phase)", "18", "22.85 ± 0.36"],
@@ -250,7 +265,7 @@ export default function Page() {
         <Section id="fix" title="The fix works — and it has a cost">
           <p className="leading-relaxed text-[var(--muted)]">
             The effect is immediate: return jumps from 22.85 to{" "}
-            <strong>27.59</strong>, just 0.62 below the ceiling. Frozen and
+            <strong>27.59</strong>, just 0.63 below the ceiling. Frozen and
             evaluated greedily, the full-state policy reaches 28.10 vs the compact
             policy&rsquo;s stuck 23.50 — almost the entire difference lives in the
             learned policy itself.
@@ -263,13 +278,20 @@ export default function Page() {
               ["Mean optimal return (undiscounted)", "28.21", "28.21"],
               ["Learned policy, frozen (greedy)", "23.50 ± 0.00", "28.10 ± 0.06"],
               ["Return during training (ε = 0.05)", "22.85 ± 0.36", "27.59 ± 0.12"],
-              ["Policy loss (state aliasing)", "4.71 ± 0.00", "0.11 ± 0.06"],
+              ["Greedy policy gap to optimal return", "4.71 ± 0.00", "0.11 ± 0.06"],
+              ["Gap between greedy evaluation and training return", "0.65 ± 0.36", "0.52 ± 0.13"],
             ]}
           />
+          <p className="t-meta">
+            Differences are calculated from unrounded values and may differ
+            slightly from subtracting the displayed figures.
+          </p>
           <p className="leading-relaxed text-[var(--muted)]">
             But observability is not free. The compact representation has 18
             possible states; adding the coordinates expands it to{" "}
-            <strong>1,008</strong> — 56× larger. On a 3×3 grid that is still fine.
+            <strong>1,008</strong> — 56× larger. During training the agent
+            visited about 806 of those state keys, roughly 45 times as many as
+            with the compact state. On a 3×3 grid that is still fine.
             On a 10×10 grid the same scheme needs about{" "}
             <strong>7.6 million Q-values</strong>, and 30,000 transitions would
             touch barely 1.6% of the space. That is the trade-off: adding

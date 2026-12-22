@@ -29,17 +29,19 @@ export function ProjectCard({
   const H = headingLevel;
   return (
     <article className="card linked-block flex flex-col overflow-hidden">
-      {/* Short 3:1 strip so a cover image adds ~110px at most and the card
-          keeps its text density. Crops from the top; supply covers whose key
-          content sits in the upper band (or pre-cropped to 3:1). */}
+      {/* Editorial illustration at its native 16:9, so nothing is cropped
+          or stretched. Covers are exported at 16:9 (see Project.coverImage). */}
       {project.coverImage && (
-        <div className="aspect-[3/1] overflow-hidden border-b border-[var(--line)] bg-[var(--surface)]">
+        <div className="border-b border-[var(--line)] bg-[var(--surface)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={project.coverImage}
-            alt=""
-            className="h-full w-full object-cover object-top"
+            alt={project.coverAlt ?? ""}
+            width={1600}
+            height={900}
+            className="block aspect-[16/9] h-auto w-full object-cover"
             loading="lazy"
+            decoding="async"
           />
         </div>
       )}
@@ -47,29 +49,33 @@ export function ProjectCard({
         <p className="label">{project.categories[0]}</p>
         <H className="t-h3 linked-title mt-2 transition-colors">
           <Link href={`/projects/${project.slug}`} className="stretched-link">
-            {project.title}
+            {project.cardTitle ?? project.title}
           </Link>
         </H>
         <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">
-          {project.shortDescription}
+          {project.cardSummary ?? project.shortDescription}
         </p>
         {showTags && (
           <TagList tags={project.tags.slice(0, 4)} className="mt-4" label="Topics" />
         )}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-2 pt-5">
-          <div>
-            <MetaLine
-              items={[
-                project.year,
-                contextLabel[project.context],
-                project.collaboration === "group" ? "Group project" : "Individual",
-              ]}
-            />
-            {project.individualFollowUp && (
-              <p className="t-meta">+ {project.individualFollowUp.toLowerCase()}</p>
-            )}
+        {/* Footer: same structure on every card, pinned to the bottom, with
+            the follow-up line reserved from md up so metadata lines up
+            across a row. */}
+        <div className="mt-auto pt-5">
+          <MetaLine
+            items={[
+              project.year,
+              contextLabel[project.context],
+              project.collaboration === "group" ? "Group project" : "Individual project",
+            ]}
+          />
+          <p className="t-meta md:min-h-[2lh]">
+            {project.individualFollowUp &&
+              `Individual follow-up: ${project.individualFollowUp.charAt(0).toLowerCase()}${project.individualFollowUp.slice(1)}`}
+          </p>
+          <div className="mt-3">
+            <ActionLabel>View project</ActionLabel>
           </div>
-          <ActionLabel>View project</ActionLabel>
         </div>
       </div>
     </article>
@@ -144,7 +150,7 @@ export function ArticleList({
   return (
     <ul>
       {items.map((r) => {
-        const coauthors = r.authors?.filter((a) => a !== "Maria-Jesus Huaccha");
+        const coauthors = r.authors?.filter((a) => a !== "Maria Jesus Huaccha");
         return (
           <EditorialRow
             key={r.slug}

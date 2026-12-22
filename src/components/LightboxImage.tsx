@@ -15,6 +15,8 @@ export function LightboxImage({
   height,
   caption,
   containerClassName = '',
+  unoptimized = false,
+  cropped = false,
 }: {
   src: string
   alt: string
@@ -22,6 +24,10 @@ export function LightboxImage({
   height: number
   caption?: string
   containerClassName?: string
+  /** Serve the file as is (e.g. interface screenshots already exported as WebP). */
+  unoptimized?: boolean
+  /** The inline frame shows only the top of a tall image; the lightbox shows all of it. */
+  cropped?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -56,13 +62,20 @@ export function LightboxImage({
             alt={alt}
             width={width}
             height={height}
+            unoptimized={unoptimized}
             className="h-auto w-full"
           />
+          {cropped && (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[var(--card)] to-transparent"
+            />
+          )}
           <span
             aria-hidden
             className="absolute right-2 bottom-2 rounded-[var(--radius-sm)] bg-[var(--bg)]/90 px-2 py-0.5 text-xs text-[var(--muted)] border border-[var(--line)]"
           >
-            Enlarge
+            {cropped ? 'View full screen' : 'Enlarge'}
           </span>
         </button>
         {caption && (
@@ -82,7 +95,7 @@ export function LightboxImage({
         >
           <div
             className="relative my-4 w-full cursor-default"
-            style={{ maxWidth: Math.min(width, 1024) }}
+            style={{ maxWidth: width }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -98,6 +111,7 @@ export function LightboxImage({
               alt={alt}
               width={width}
               height={height}
+              unoptimized={unoptimized}
               className="h-auto w-full rounded-[var(--radius-lg)]"
             />
             {caption && (
