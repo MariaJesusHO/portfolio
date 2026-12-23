@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getProject } from "@/lib/projects";
 import { ProjectHero, ProjectBody } from "@/components/project";
-import {
-  Section,
-  Lead,
-  P,
-  Insight,
-  StatCards,
-  ImagePlaceholder,
-} from "@/components/case-study";
+import { Section, Lead, P, StatCards, Figure } from "@/components/case-study";
+import { DataTable, Callout, KeyList } from "@/components/article";
 
 const project = getProject("credit-card-default-prediction")!;
 
@@ -21,175 +16,296 @@ const nav = [
   { id: "context", label: "Context" },
   { id: "dataset", label: "Dataset" },
   { id: "approach", label: "Approach" },
-  { id: "results", label: "Results" },
-  { id: "reflections", label: "What I learned" },
+  { id: "results", label: "Predictive results" },
+  { id: "thresholds", label: "Decision thresholds" },
+  { id: "segmentation", label: "Risk segmentation" },
+  { id: "contributions", label: "Team and individual work" },
+  { id: "limits", label: "Reproducibility & limits" },
 ];
 
 export default function CreditCardPage() {
   const meta: [string, string][] = [
     ["Year", "2026"],
-    ["Context", "Academic"],
-    ["Collaboration", "Group project"],
-    ["Scope", "Data preparation, model implementation, evaluation, report"],
+    ["Context", "Academic, with individual follow-up"],
+    ["Collaboration", "Research team of four"],
+    ["Individual follow-up", "Reproducibility audit"],
+    ["Course", "Data Analytics and Predictive Systems"],
     ["Institution", "Universidad Peruana de Ciencias Aplicadas (UPC)"],
+    ["Stack", "Python · scikit-learn · TensorFlow"],
   ];
 
   return (
     <>
       <ProjectHero project={project} meta={meta} />
 
-      <div className="container-page pt-8 empty:hidden">
-        <ImagePlaceholder
-          label="Model comparison chart — accuracy / F1 / AUC across logistic regression, decision tree, neural network and k-means"
-          ratio="16 / 7"
-        />
-      </div>
-
       <ProjectBody nav={nav}>
+        <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
+          How many people who would repay their debt get flagged as high risk?
+          This study compared tree ensembles and neural networks for predicting
+          credit card default, then looked at the decision that matters in
+          practice: where to set the threshold between catching defaults and
+          raising false alarms.
+        </p>
+
+        <StatCards
+          items={[
+            {
+              value: "0.778",
+              label: "Test ROC-AUC of Gradient Boosting, the preferred model",
+            },
+            {
+              value: "−64%",
+              label: "False alarms with a precision-oriented threshold vs the balanced-F1 one",
+            },
+            {
+              value: "60.0%",
+              label: "Default rate of the recurrent late-payer segment, about 2.7× the overall rate",
+            },
+          ]}
+        />
+
         <Section id="context" tag="Background" title="Context">
           <P>
-            Credit risk assessment is one of the highest-stakes applications of
-            machine learning in finance. A bank that fails to identify likely
-            defaulters absorbs non-performing loans; one that over-classifies
-            customers as high-risk loses revenue and damages relationships. The
-            cost of a false negative and a false positive are asymmetric, which
-            makes this a richer problem than standard accuracy optimisation.
+            A bank that misses likely defaulters absorbs non-performing loans;
+            one that flags too many customers loses revenue and trust. The two
+            errors have different costs, so the useful question is not only
+            which model ranks risk best, but how its scores become decisions.
           </P>
           <P>
-            This investigation was part of a machine learning course at UPC. The
-            task was to compare multiple modelling paradigms on the same dataset
-            and reason about the trade-offs — not just report the highest number.
+            The study was inspired by Bhandary and Ghosh (2025) and extends that
+            reference work with class-imbalance handling, decision-threshold
+            selection, behavioural feature engineering, customer segmentation
+            and statistical model comparison.
           </P>
         </Section>
 
         <Section id="dataset" tag="Data" title="Dataset">
           <Lead>
-            The UCI Default of Credit Card Clients dataset contains 30,000
-            records of Taiwanese credit card holders, with 23 features covering
-            payment history, bill amounts, previous payments and demographic
-            attributes.
+            The UCI Default of Credit Card Clients dataset: payment history,
+            bill and payment amounts, credit limits and demographics for credit
+            card holders in Taiwan, April–September 2005.
           </Lead>
           <StatCards
             items={[
-              { value: "30,000", label: "credit card client records" },
-              { value: "23", label: "features (payment history, bills, demographics)" },
-              { value: "22.1%", label: "positive class — clients who defaulted" },
+              { value: "29,601", label: "clients after cleaning (from 30,000)" },
+              { value: "23", label: "predictor variables" },
+              { value: "≈ 22.3%", label: "default rate after cleaning" },
             ]}
           />
           <P>
-            The class imbalance (22% positive) was a core challenge: a naive
-            classifier predicting no default achieves 78% accuracy while being
-            useless for the actual task. Evaluation therefore relied on F1 score
-            and ROC-AUC alongside accuracy, and each model was assessed on its
-            performance on the minority class specifically.
+            With roughly one client in five defaulting, a model that predicts
+            “no default” for everyone looks accurate while being useless.
+            Evaluation therefore relied on ROC-AUC, average precision (AP) and
+            F1 for the default class rather than on accuracy.
           </P>
-          <ImagePlaceholder label="Class distribution and key feature distributions (histogram grid)" />
         </Section>
 
         <Section id="approach" tag="Methodology" title="Approach">
           <P>
-            The investigation compared three modelling paradigms to understand
-            what each reveals about the data and what it trades away:
+            All main experiments shared one evaluation framework: a stratified
+            80/20 train–test split, five-fold stratified cross-validation for
+            model selection, class weighting for the imbalance,
+            hyperparameter optimisation, decision thresholds chosen from
+            out-of-fold predictions, a single evaluation on the held-out test
+            set, paired bootstrap comparisons and a robustness check across ten
+            additional partitions.
           </P>
-          <div className="space-y-8">
-            <Insight title="Supervised classification" findings={["desk"]}>
-              <P>
-                Logistic regression served as the interpretable baseline —
-                its coefficients directly quantify the contribution of each
-                feature to default probability, which is valuable in a regulated
-                domain. A decision tree was trained to explore non-linear
-                boundaries and provide a human-readable decision structure.
-                Both models were evaluated with stratified cross-validation to
-                account for class imbalance.
-              </P>
-            </Insight>
-            <Insight title="Neural network" findings={["desk"]}>
-              <P>
-                A multi-layer perceptron was implemented to explore whether
-                added capacity improved recall on the positive class. The key
-                question was not whether the neural network achieved a higher
-                aggregate score, but whether it found patterns the linear and
-                tree-based models missed — and at what cost in interpretability.
-              </P>
-            </Insight>
-            <Insight title="Unsupervised clustering" findings={["desk"]}>
-              <P>
-                K-means clustering was applied independently of the default
-                labels to identify natural customer segments by payment
-                behaviour. The resulting clusters were then compared against the
-                ground-truth labels to evaluate whether behavioural profiles
-                align with default risk — producing a risk segmentation that
-                could be useful for proactive intervention, not just reactive
-                prediction.
-              </P>
-            </Insight>
-          </div>
-          <ImagePlaceholder label="Pipeline diagram — data preprocessing, model training, evaluation flow" />
+          <KeyList
+            items={[
+              {
+                term: "Supervised learning.",
+                detail:
+                  "A dummy baseline, a decision tree, Random Forest and Gradient Boosting.",
+              },
+              {
+                term: "Deep learning.",
+                detail:
+                  "A multilayer perceptron, plus LSTM and GRU networks that read six months of financial history in order, combined with static customer attributes.",
+              },
+              {
+                term: "Unsupervised segmentation.",
+                detail:
+                  "K-Means, Gaussian mixture models and an autoencoder followed by K-Means, on engineered behavioural features (credit utilisation, payment ratios, repayment delays and changes in repayment behaviour). PCA was used for comparison and visualisation.",
+              },
+            ]}
+          />
         </Section>
 
-        <Section id="results" tag="Findings" title="Results">
+        <Section id="results" tag="Findings" title="Predictive results">
+          <DataTable
+            numeric
+            caption="Held-out test set, locally reproduced results."
+            head={["Model", "ROC-AUC", "Average precision", "F1"]}
+            rows={[
+              ["Decision Tree", "0.756", "0.515", "0.534"],
+              ["Random Forest", "0.780", "0.551", "0.535"],
+              ["Gradient Boosting", "0.778", "0.559", "0.540"],
+              ["MLP", "0.773", "0.543", "0.538"],
+              ["LSTM", "0.777", "0.557", "0.546"],
+              ["GRU", "0.780", "0.553", "0.543"],
+            ]}
+          />
+          <Callout label="Key finding">
+            <p>
+              Random Forest and GRU reached the highest ROC-AUC, but paired
+              bootstrap comparisons showed no statistically significant ROC-AUC
+              improvement for any neural architecture over Gradient Boosting.
+              Gradient Boosting remained the preferred model for its
+              competitive performance, lower computational cost and relative
+              interpretability.
+            </p>
+          </Callout>
+          <Figure
+            src="/images/projects/credit-card-default-prediction/roc-pr-curves.png"
+            width={1390}
+            height={544}
+            alt="ROC curves (left) and precision–recall curves (right) for the decision tree, Random Forest and Gradient Boosting on the test set. The ensembles overlap closely: ROC-AUC 0.780 and 0.778 versus 0.756 for the tree; average precision 0.551 and 0.559 versus 0.515."
+            caption="ROC and precision–recall curves for the supervised models on the test set. The dashed lines are a random classifier (AUC 0.5; precision 0.223)."
+          />
           <P>
-            Full numerical results and visualisations are in the notebooks (to
-            be published on GitHub). The qualitative findings are summarised
-            below.
+            Across all three tree-based models, the most recent repayment
+            status (September, PAY_SEP) was by far the most important variable.
           </P>
-          <div className="space-y-8">
-            <Insight title="Logistic regression held up better than expected" findings={["desk"]}>
-              <P>
-                On F1 score for the positive class, logistic regression was
-                competitive with the more complex models. Its coefficients
-                identified payment history in the most recent months as the
-                strongest predictor of default — a finding that aligns with
-                domain knowledge and provides a basis for interpretable policy.
-              </P>
-            </Insight>
-            <Insight title="Neural network improved recall, reduced precision" findings={["desk"]}>
-              <P>
-                The MLP captured more true positives (higher recall) but at the
-                cost of additional false alarms. Whether that trade-off is
-                acceptable depends on the cost structure — in a context where
-                the cost of a missed default is higher than the cost of a
-                rejected application, higher recall at lower precision is the
-                right direction.
-              </P>
-            </Insight>
-            <Insight title="Clusters revealed three behavioural profiles" findings={["desk"]}>
-              <P>
-                K-means (k = 3) identified a low-risk segment characterised by
-                consistent on-time payments, a moderate-risk segment with
-                irregular payment patterns, and a high-risk segment with
-                persistent payment delays across multiple months. The high-risk
-                cluster had a default rate substantially above the dataset
-                average, confirming that unsupervised segmentation captures
-                meaningful risk signal without labels.
-              </P>
-            </Insight>
-          </div>
-          <ImagePlaceholder label="ROC curves for all three classifiers on the same axes" />
+          <Figure
+            src="/images/projects/credit-card-default-prediction/feature-importance.png"
+            width={890}
+            height={590}
+            alt="Horizontal bar chart of the ten most important variables for the decision tree, Random Forest and Gradient Boosting. PAY_SEP dominates every model, with relative importance of about 0.73, 0.20 and 0.61; payment amounts, earlier repayment statuses, credit limit and the September bill follow far behind."
+            caption="Top ten variables by relative importance in each tree-based model."
+          />
         </Section>
 
-        <Section id="reflections" title="What I learned">
+        <Section id="thresholds" tag="Decisions" title="Decision thresholds">
           <P>
-            The most important insight was that model selection in a high-stakes
-            domain is not purely a performance question — it is also a
-            deployment question. Logistic regression produces coefficients that
-            regulators and credit officers can audit. A neural network is a
-            black box that may outperform it on a held-out test set while being
-            unusable in a jurisdiction that requires explainable credit
-            decisions. Choosing the right model requires understanding the
-            environment in which it will operate, not just the leaderboard it
-            will top.
+            Changing the threshold of the same Gradient Boosting model changed
+            operational outcomes far more than switching between models with
+            similar scores.
+          </P>
+          <DataTable
+            numeric
+            caption="Gradient Boosting on the test set at three thresholds."
+            head={["Scenario", "Threshold", "Defaults detected", "False alarms"]}
+            rows={[
+              ["Fewer false alarms", "0.72", "540", "264"],
+              ["Balanced F1", "0.55", "759", "733"],
+              ["Higher default detection", "0.40", "998", "1,672"],
+            ]}
+          />
+          <P>
+            Compared with the balanced scenario, the precision-oriented
+            threshold cut false alarms by about 64%, at the cost of detecting
+            fewer defaults. Which trade-off is right depends on the relative
+            cost of each error, which is a business decision, not a modelling
+            one.
+          </P>
+        </Section>
+
+        <Section id="segmentation" tag="Unsupervised" title="Risk segmentation">
+          <P>
+            K-Means on six engineered behavioural features, fitted without the
+            default labels, found three customer profiles with very different
+            default rates.
+          </P>
+          <DataTable
+            numeric
+            caption="K-Means segments and their default rate on the training set."
+            head={["Segment", "Share of portfolio", "Default rate"]}
+            rows={[
+              ["Recurrent late payers", "12%", "60.0%"],
+              ["Revolving credit users", "52%", "17.1%"],
+              ["Low-usage or inactive customers", "35%", "16.9%"],
+            ]}
+          />
+          <Figure
+            src="/images/projects/credit-card-default-prediction/kmeans-segments-pca.png"
+            width={1390}
+            height={450}
+            alt="Left: bar chart of default rate by K-Means segment against the 22.3% average: 16.9% for low usage or inactive, 17.1% for revolvers and 60.0% for recurrent arrears. Right: a two-component PCA projection of the training clients coloured by segment, with centroids marked."
+            caption="Default rate by K-Means segment (left) and the segments projected onto two principal components (right). In the notebook, recurrent late payers are labelled “recurrent arrears”."
+          />
+          <P>
+            A Gaussian mixture model with additional temporal features also
+            identified a segment showing signs of repayment recovery. Prediction
+            says who is likely to default; segmentation describes groups that
+            may call for different actions.
+          </P>
+        </Section>
+
+        <Section id="contributions" title="Team and individual work">
+          <P>
+            A collaborative study by Maria Jesus Huaccha, Maribel Alejandra
+            Pilquinao Manquel, Nilsa Milvia Garrido Diaz and Bryan Jesus Corpus
+            Huamani. The final notebooks consolidate the team&apos;s
+            experiments.
+          </P>
+          <h3 className="eyebrow">My contributions to the team study</h3>
+          <KeyList
+            items={[
+              {
+                term: "Data.",
+                detail:
+                  "Exploratory analysis, preprocessing and class-imbalance assessment.",
+              },
+              {
+                term: "Models.",
+                detail:
+                  "Decision tree, Random Forest and Gradient Boosting experiments; K-Means and autoencoder-based segmentation; MLP architectures.",
+              },
+              {
+                term: "Methodology and analysis.",
+                detail:
+                  "Reviewed training and validation procedures, potential data leakage and consistency across comparisons; analysed thresholds and the detection–false-alarm trade-off.",
+              },
+              {
+                term: "Integration.",
+                detail:
+                  "Consolidated the group's implementations into the two final notebooks.",
+              },
+            ]}
+          />
+          <h3 className="eyebrow">My individual follow-up</h3>
+          <KeyList
+            items={[
+              {
+                term: "Reproducibility.",
+                detail:
+                  "Reconstructed the Python environment, re-ran and translated both notebooks into English and documented the differences from the original results in a reproducibility audit.",
+              },
+            ]}
+          />
+        </Section>
+
+        <Section id="limits" title="Reproducibility & limits">
+          <P>
+            Both notebooks were re-run in a reconstructed environment (Python
+            3.13, TensorFlow 2.21) and broadly support the original findings;
+            the original implementation is preserved under the{" "}
+            <code>v1.0-academic</code> tag. Computational reproduction is not
+            independent replication or statistical equivalence.
           </P>
           <P>
-            The clustering exercise reinforced something that supervised metrics
-            obscure: a model trained to predict a binary label is not the same
-            as an understanding of the customer population. The three behavioural
-            segments the unsupervised model found are actionable at different
-            stages — the moderate-risk segment, for example, is the one where an
-            early intervention (a payment reminder, a restructuring offer) is
-            most likely to change the outcome. Classification tells you who
-            defaults; segmentation tells you who you might still reach.
+            The data describes one Taiwanese bank in 2005 and has not been
+            validated externally. Probability calibration, fairness and input
+            validation would need further work before any operational use. This
+            is academic research, not a production credit-decision system.
           </P>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/research/credit-card-default-prediction"
+              className="btn btn-primary"
+            >
+              Read the full investigation →
+            </Link>
+            <a
+              href="https://github.com/MariaJesusHO/credit-card-default-prediction/blob/main/docs/reproducibility-audit.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+            >
+              Reproducibility audit ↗
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </Section>
       </ProjectBody>
     </>

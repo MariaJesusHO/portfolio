@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getResearch } from "@/lib/research";
-import { CaseBody, Section, StatCards, ImagePlaceholder } from "@/components/case-study";
+import { CaseBody, Section, StatCards } from "@/components/case-study";
+import { OptionalFigure } from "@/components/OptionalFigure";
 import { ArticleHero, DataTable, Callout } from "@/components/article";
 
 const piece = getResearch("oxford-data-science-final")!;
@@ -27,6 +28,13 @@ export default function Page() {
           ["Datasets", "Linnerud · Wine"],
           ["Stack", "NumPy · Matplotlib · scikit-learn"],
         ]}
+        links={[
+          {
+            label: "Read the original PDF",
+            href: "/docs/oxford-data-science-final.pdf",
+          },
+          { label: "Project overview", href: "/projects/oxford-data-science" },
+        ]}
       />
 
       <CaseBody nav={sections}>
@@ -35,8 +43,8 @@ export default function Page() {
           studies. First, an exploratory <em>visualisation</em> of the Linnerud
           exercise/physiology dataset. Second, a <em>classification</em>{" "}
           comparison on the Wine dataset — several algorithms, the effect of
-          feature scaling, and honest model selection under a small test set.
-          A group project with Dante Hernandez Castellanos and Omar Burgos
+          feature scaling, and model selection under a small test set.
+          A group project with Dante Hernández Castellanos and Omar Burgos
           Osorio.
         </p>
 
@@ -82,9 +90,13 @@ export default function Page() {
               distribution.
             </p>
           </Callout>
-          <ImagePlaceholder
-            label="Fig. 1 — Correlation heatmap of all six variables (np.corrcoef)"
-            ratio="16 / 9"
+          <OptionalFigure
+            figure={{
+              src: "/images/research/oxford/correlation-heatmap.webp",
+              alt: "Correlation heatmap of the six Linnerud variables. Weight and Waist correlate at 0.87; Situps and Waist at −0.65; Jumps and Pulse at 0.03.",
+              caption:
+                "Fig. 1. Correlation heatmap of all six variables, computed with np.corrcoef (report, Fig. 9).",
+            }}
           />
           <p className="leading-relaxed text-[var(--muted)]">
             The correlation heatmap agrees with the scatter grid and ranks the
@@ -113,13 +125,13 @@ export default function Page() {
             three-class distribution. A Ridge classifier on the{" "}
             <strong>raw</strong> features already scored 97.22% (35/36). Wrapping
             it in a <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">StandardScaler</code>{" "}
-            pipeline raised that to <strong>100%</strong> — because Ridge&rsquo;s
+            pipeline raised that to <strong>100%</strong>{" "}— because Ridge&rsquo;s
             regularisation penalises coefficient size, so features on larger
             scales (e.g. proline, in the hundreds) otherwise dominate unfairly.
           </p>
           <DataTable
             numeric
-            caption="Table 1 — Mean five-fold cross-validation accuracy of the three classifiers."
+            caption="Table 1 — Mean five-fold cross-validation accuracy of the three classifiers, computed on all 178 samples (see the methodological note)."
             head={["Model", "Mean CV accuracy", "Std. dev (between folds)"]}
             rows={[
               ["Logistic Regression", "98.32%", "0.0137"],
@@ -143,9 +155,30 @@ export default function Page() {
               over-interpreted either way.
             </p>
           </Callout>
-          <ImagePlaceholder
-            label="Fig. 2 — Confusion matrix for the selected Logistic Regression classifier"
-            ratio="16 / 9"
+          <Callout label="Methodological note">
+            <p>
+              The report describes the cross-validation as averaged over five
+              folds of the training data, but the supplied code runs it on the
+              full dataset (all 178 samples). The 36 test samples therefore also
+              informed the choice of model, so the 97.22% test accuracy of the
+              selected Logistic Regression is not fully independent of that
+              choice; the scaled and unscaled Ridge classifiers were also
+              compared on the same test set. Scaling did not leak information:
+              <code className="mx-1 font-mono text-[13px]">StandardScaler</code>
+              sits inside each pipeline, so it is refitted on the training part
+              of every fold. All models kept their default hyperparameters, which
+              limits the effect to a choice between three models. A stricter
+              protocol would cross-validate on the 142 training samples only and
+              use the test set once, at the end.
+            </p>
+          </Callout>
+          <OptionalFigure
+            figure={{
+              src: "/images/research/oxford/confusion-matrix.webp",
+              alt: "Confusion matrix of the Logistic Regression classifier on the 36 test samples: all class 0 and class 1 samples correct, one class 2 sample predicted as class 1.",
+              caption:
+                "Fig. 2. Confusion matrix of the selected Logistic Regression classifier on the test set (report, Fig. 20).",
+            }}
           />
           <p className="leading-relaxed text-[var(--muted)]">
             Inspecting the scaled Ridge coefficients, the most influential

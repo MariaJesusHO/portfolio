@@ -13,8 +13,14 @@ export type ProjectStatus = "draft" | "published";
 export type Project = {
   id: string;
   slug: string;
+  /** Full title, used on the detail page and in metadata. */
   title: string;
+  /** Full summary, used on the detail page and in metadata. */
   shortDescription: string;
+  /** Shorter title for project cards; defaults to `title`. */
+  cardTitle?: string;
+  /** One-sentence summary for project cards; defaults to `shortDescription`. */
+  cardSummary?: string;
   year: string;
   categories: ProjectCategory[];
   tags: string[];
@@ -33,12 +39,23 @@ export type Project = {
   displayOrder?: number;
   technologies?: string[];
   methodologies?: string[];
+  /**
+   * Editorial card illustration (not a chart). Usually left unset: a file
+   * at public/images/covers/<slug>.webp (16:9, e.g. 1600×900, key content
+   * away from the edges) is picked up at build time by withCover() in
+   * lib/covers.ts. Cards without a cover render no image slot.
+   */
   coverImage?: string;
+  /** Alt text for the cover; omit when the illustration is decorative. */
+  coverAlt?: string;
   links?: {
     repository?: string;
     notebook?: string;
     report?: string;
     demo?: string;
+    /** Button labels; default to "Live demo" and "Notebook". */
+    demoLabel?: string;
+    notebookLabel?: string;
   };
   institution?: string;
   programme?: string;
@@ -50,62 +67,46 @@ export type Project = {
 
 export const projects: Project[] = [
   // ── Published ────────────────────────────────────────────────────────────
-
-  {
-    id: "credit-card-default-prediction",
-    slug: "credit-card-default-prediction",
-    title: "Credit Card Default Prediction & Risk Segmentation",
-    shortDescription:
-      "Comparing supervised classifiers, k-means clustering and neural networks for credit default prediction and customer risk segmentation on the UCI Default of Credit Card Clients dataset.",
-    year: "2026",
-    categories: ["Machine Learning", "Data Science & Analytics"],
-    tags: [
-      "Credit scoring",
-      "Classification",
-      "Clustering",
-      "Neural networks",
-      "scikit-learn",
-      "Python",
-    ],
-    context: "academic",
-    collaboration: "group",
-    myRole: "Group academic project — data preparation, model implementation, evaluation and report were carried out as a team.",
-    status: "published",
-    featured: true,
-    displayOrder: 1,
-    technologies: ["Python", "scikit-learn", "NumPy", "pandas", "Matplotlib"],
-    methodologies: [
-      "Exploratory data analysis",
-      "Supervised classification",
-      "Unsupervised clustering",
-      "Neural networks",
-      "Model evaluation & comparison",
-    ],
-    institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
-    relatedResearch: ["credit-card-default-prediction"],
-  },
+  // Source of truth for numbers: the linked repositories and documents. Do not
+  // add figures here that are not in those sources.
 
   {
     id: "rl-delivery-optimisation",
+    // Slug kept from the original page so existing links keep working.
     slug: "rl-delivery-optimisation",
-    title: "Reinforcement Learning for Delivery Route Optimisation",
+    title: "GridRider: State Aliasing in a Q-Learning Delivery Agent",
+    cardTitle: "GridRider",
+    cardSummary:
+      "How much does a delivery agent need to know? A study of state aliasing in tabular Q-learning, measured across ten seeds.",
     shortDescription:
-      "A sequential delivery task modelled as a Markov Decision Process, exploring policy evaluation, value iteration, Q-learning and state representation through controlled experimentation.",
+      "How much does a delivery agent need to know? A tabular Q-learning courier on a 3×3 grid: across ten seeds, adding both addresses to the state raised mean return from 22.85 to 27.59.",
     year: "2026",
     categories: ["Reinforcement Learning"],
     tags: ["Q-learning", "MDPs", "Value iteration", "State aliasing", "Python"],
     context: "academic",
     collaboration: "group",
-    individualFollowUp: "Individual research article",
+    individualFollowUp:
+      "State-aliasing research, article, reproducible notebook and replay",
     myRole:
-      "Group academic project. Individual follow-up: the research article write-up.",
+      "Team project at the UPC Winter School. Individually, after the course: the state-aliasing investigation, the multi-seed comparison, the research article, the English notebook and the interactive replay (built with AI assistance).",
     status: "published",
     featured: true,
-    displayOrder: 2,
-    technologies: ["Python"],
-    methodologies: ["Value iteration", "Q-learning", "Control experiment design"],
+    displayOrder: 1,
+    technologies: ["Python", "NumPy", "Matplotlib", "Jupyter"],
+    methodologies: [
+      "Policy evaluation",
+      "Value iteration",
+      "Q-learning",
+      "Control experiment design",
+      "Multi-seed evaluation",
+    ],
     links: {
+      repository: "https://github.com/MariaJesusHO/gridrider",
+      notebook:
+        "https://github.com/MariaJesusHO/gridrider/blob/main/notebooks/gridrider.ipynb",
       report: "/docs/reinforcement-learning-state-aliasing.pdf",
+      demo: "/demos/gridrider-replay.html",
+      demoLabel: "Interactive replay",
     },
     institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
     programme:
@@ -114,9 +115,104 @@ export const projects: Project[] = [
   },
 
   {
+    id: "credit-card-default-prediction",
+    slug: "credit-card-default-prediction",
+    title: "Credit Card Default Prediction & Risk Segmentation",
+    cardTitle: "Credit Card Default Prediction",
+    cardSummary:
+      "Tree ensembles versus neural networks for credit risk, and how the decision threshold trades missed defaults against false alarms.",
+    shortDescription:
+      "Tree ensembles versus MLP, LSTM and GRU networks on 30,000 UCI credit card clients, with behavioural segmentation and decision-threshold analysis. No neural model significantly outperformed Gradient Boosting.",
+    year: "2026",
+    categories: ["Machine Learning", "Deep Learning"],
+    tags: [
+      "Credit risk",
+      "Gradient Boosting",
+      "LSTM / GRU",
+      "Clustering",
+      "Reproducibility",
+      "Python",
+    ],
+    context: "academic",
+    collaboration: "group",
+    individualFollowUp: "Environment reconstruction and reproducibility audit",
+    myRole:
+      "Four-person research team. My work: EDA and preprocessing, tree-based models, K-Means and autoencoder segmentation, MLP experiments, methodology review, threshold analysis and consolidating the final notebooks; later, the reproducibility audit and documentation.",
+    status: "published",
+    featured: true,
+    displayOrder: 2,
+    technologies: [
+      "Python",
+      "scikit-learn",
+      "TensorFlow / Keras",
+      "pandas",
+      "NumPy",
+      "Matplotlib",
+    ],
+    methodologies: [
+      "Stratified cross-validation",
+      "Class weighting",
+      "Out-of-fold threshold selection",
+      "Paired bootstrap comparison",
+      "Unsupervised segmentation",
+      "Reproducibility audit",
+    ],
+    links: {
+      repository:
+        "https://github.com/MariaJesusHO/credit-card-default-prediction",
+      notebook:
+        "https://github.com/MariaJesusHO/credit-card-default-prediction/tree/main/notebooks",
+      notebookLabel: "Notebooks",
+    },
+    institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
+    programme: "Data Analytics and Predictive Systems · Systems Engineering · 2026",
+    relatedResearch: ["credit-card-default-prediction"],
+  },
+
+  {
+    id: "multi-agent-ux-flow",
+    // Slug kept from the original page so existing links keep working.
+    slug: "multi-agent-ux-flow",
+    title: "UX Engineering Flow",
+    cardSummary:
+      "A multi-agent workflow that turns product context into accessible, reviewed React interfaces.",
+    shortDescription:
+      "A reusable multi-agent workflow for Claude Code that turns product context (tickets, designs, a text idea or an audio explanation) into reviewed React/TypeScript UI through five agents, three skills and an accessibility QA loop.",
+    year: "2026",
+    categories: ["Agentic AI", "Software Engineering"],
+    tags: [
+      "Multi-agent workflows",
+      "Claude Code",
+      "Accessibility QA",
+      "Design systems",
+      "React",
+    ],
+    context: "independent",
+    collaboration: "individual",
+    myRole:
+      "Designed the workflow and wrote the agent specifications, skills, templates and documentation.",
+    status: "published",
+    featured: true,
+    displayOrder: 3,
+    technologies: ["Claude Code", "Agent & skill specs (Markdown)", "Bash", "React", "TypeScript"],
+    methodologies: [
+      "Multi-agent orchestration",
+      "Component governance",
+      "Accessibility review",
+      "Human checkpoints",
+    ],
+    links: {
+      repository: "https://github.com/MariaJesusHO/ai-ux-engineering",
+    },
+  },
+
+  {
     id: "oxford-data-science",
     slug: "oxford-data-science",
     title: "Exploratory Data Analysis & Supervised Classification",
+    cardTitle: "Data Analysis & Classification",
+    cardSummary:
+      "Visualising the Linnerud dataset and comparing classifiers on the Wine dataset, with scaling and cross-validation.",
     shortDescription:
       "Oxford group project exploring the Linnerud and Wine datasets through statistical analysis and visualisation, then comparing supervised classifiers with feature scaling and cross-validation.",
     year: "2026",
@@ -133,8 +229,8 @@ export const projects: Project[] = [
     collaboration: "group",
     myRole: "Co-author. Data analysis, visualisation pipeline and report writing.",
     status: "published",
-    featured: true,
-    displayOrder: 3,
+    featured: false,
+    displayOrder: 4,
     technologies: ["Python", "NumPy", "pandas", "Matplotlib", "scikit-learn"],
     methodologies: [
       "Exploratory data analysis",
@@ -149,44 +245,17 @@ export const projects: Project[] = [
       "Data Science with Python · St Antony's College, Oxford · August 2026",
     relatedResearch: ["oxford-data-science-final"],
     acknowledgements:
-      "Group project with Dante Hernandez Castellanos and Omar Burgos Osorio.",
-  },
-
-  {
-    id: "multi-agent-ux-flow",
-    slug: "multi-agent-ux-flow",
-    title: "Multi-Agent UX Engineering Flow",
-    shortDescription:
-      "An LLM-assisted engineering workflow coordinating specialised agents for component generation, validation and human oversight — applied to a React/TypeScript design system.",
-    year: "2026",
-    categories: ["Agentic AI", "Software Engineering"],
-    tags: [
-      "LLM orchestration",
-      "Multi-agent workflows",
-      "Claude Code",
-      "React",
-      "TypeScript",
-    ],
-    context: "independent",
-    collaboration: "individual",
-    myRole:
-      "Designed and implemented the workflow architecture, agent specifications and validation pipeline.",
-    status: "published",
-    featured: false,
-    displayOrder: 4,
-    technologies: ["Python", "TypeScript", "React", "Claude Code"],
-    methodologies: ["Multi-agent orchestration", "Human-in-the-loop validation"],
-    links: {
-      repository: "https://github.com/MariaJesusHO/ai-ux-engineering",
-    },
+      "Group project with Dante Hernández Castellanos and Omar Burgos Osorio.",
   },
 
   {
     id: "refood",
     slug: "refood",
     title: "ReFood Perú",
+    cardSummary:
+      "A two-sided food-rescue prototype for Lima, designed around trust and behaviour change. Data and AI features are simulated.",
     shortDescription:
-      "A food-rescue platform connecting Lima's surplus meals with nearby consumers, designed to change behaviour on both sides of a two-sided marketplace.",
+      "A food-rescue platform prototype connecting Lima's surplus meals with nearby consumers: a mobile PWA and a business portal, designed to change behaviour on both sides of a two-sided marketplace.",
     year: "2026",
     categories: ["Software Engineering", "Human-Computer Interaction"],
     tags: [
@@ -194,29 +263,29 @@ export const projects: Project[] = [
       "Behaviour-change design",
       "Two-sided platform",
       "React",
-      "Full-stack prototype",
+      "Front-end prototype",
     ],
     context: "academic",
-    collaboration: "group",
+    collaboration: "individual",
     myRole:
-      "UX Engineer — research, design system and full-stack prototype implementation.",
+      "UX Engineer — research, design system and front-end prototype implementation.",
     status: "published",
     featured: false,
     displayOrder: 5,
-    technologies: ["React", "TypeScript"],
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "Leaflet"],
     methodologies: [
       "User research",
       "Service design",
       "Usability heuristics evaluation",
     ],
     links: {
-      repository: "https://github.com/MariaJesusHO/ReFood",
+      repository: "https://github.com/MariaJesusHO/refood",
       demo: "https://re-food-brown.vercel.app",
     },
     institution: "Universidad Peruana de Ciencias Aplicadas (UPC)",
     programme: "Diseño y Tecnologías UX · Systems Engineering · 2026",
     confidentialityNote:
-      "Academic prototype developed for Diseño y Tecnologías UX, Systems Engineering, UPC, 2026-1. No real transactions; all backend data is simulated.",
+      "Academic prototype developed for Diseño y Tecnologías UX, Systems Engineering, UPC, 2026-1. There is no backend and no real transactions: all data is simulated, and the demand forecasts and the Refi assistant are rule-based simulations, not trained AI models. The published React prototype was developed individually for a group course. A later collaborative full-stack implementation (Angular and AWS) is summarised on this page but not published.",
   },
 
   // ── Draft — not shown publicly ────────────────────────────────────────────

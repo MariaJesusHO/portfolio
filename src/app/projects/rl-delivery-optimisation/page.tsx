@@ -4,6 +4,7 @@ import { getProject } from "@/lib/projects";
 import { ProjectHero, ProjectBody } from "@/components/project";
 import { Section, StatCards } from "@/components/case-study";
 import { DataTable, Callout, KeyList } from "@/components/article";
+import { AnimatedFigure } from "@/components/AnimatedFigure";
 
 const project = getProject("rl-delivery-optimisation")!;
 
@@ -13,21 +14,25 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  { id: "overview", label: "Overview" },
+  { id: "replay", label: "Two cities, one observation" },
   { id: "mdp", label: "Formalising the task" },
-  { id: "finding", label: "The key finding" },
-  { id: "contributions", label: "Contributions" },
+  { id: "results", label: "Across ten seeds" },
+  { id: "limits", label: "Limits" },
+  { id: "contributions", label: "Team and individual work" },
   { id: "full-article", label: "Full investigation" },
 ];
 
-export default function RLDeliveryPage() {
+const code =
+  "rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]";
+
+export default function GridRiderPage() {
   const meta: [string, string][] = [
     ["Year", "2026"],
-    ["Context", "Academic"],
-    ["Collaboration", "Group project"],
-    ["Individual follow-up", "Research article write-up"],
+    ["Context", "Academic, with individual follow-up"],
+    ["Collaboration", "Team of five"],
+    ["Individual follow-up", "Aliasing study, article, notebook, replay"],
     ["Methods", "Value iteration · Q-learning"],
-    ["Stack", "Python"],
+    ["Stack", "Python · NumPy · Matplotlib"],
     ["Programme", "Introduction to Reinforcement Learning"],
     ["Institution", "UPC International Winter School"],
   ];
@@ -38,68 +43,89 @@ export default function RLDeliveryPage() {
 
       <ProjectBody nav={sections}>
         <p className="text-[1.1875rem] leading-relaxed text-[var(--ink)]">
-          A bicycle courier on a city grid. Two stages: reach the pickup, then
-          reach the drop-off. No prior knowledge of the rules. The agent learned
-          the task — and then stopped improving. The interesting part was not
-          building the agent. It was working out{" "}
-          <em>why the learning curve went flat</em>, and discovering that the
-          answer was not a hyperparameter at all.
+          Two couriers pick up a parcel at the same bakery. In one city the
+          customer lives one block east; in the other, one block west. A
+          courier that sees only its position and whether it carries a parcel
+          faces the same decision in both cities, yet the best move changes.
+          That is <strong>state aliasing</strong>. GridRider measures what it
+          costs in a 3×3 delivery world using tabular Q-learning.
         </p>
+
+        <AnimatedFigure
+          src="/images/projects/gridrider/replay.gif"
+          poster="/images/projects/gridrider/replay-poster.png"
+          width={900}
+          height={590}
+          alt="Pixel-art replay of two delivery ducks on the same 3×3 city. The compact-state agent, which sees only its position and phase, takes a long detour; the full-state agent, which also sees both addresses, delivers in two steps."
+          caption={
+            <>
+              Two recorded examples from seed 0: compact state (left) and full
+              state (right). The replay runs offline and does not train a
+              model.{" "}
+              <a
+                href="/demos/gridrider-replay.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="prose-link"
+              >
+                Open the interactive replay
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </>
+          }
+        />
 
         <StatCards
           items={[
             {
-              value: "≈ 22.85",
-              label: "Return the agent plateaued at (of a 28.21 ceiling)",
+              value: "+4.74",
+              label: "Mean return gained by adding both addresses (10 seeds)",
             },
             {
-              value: "5.36",
-              label: "Points below the correct benchmark — not the ≈2.5 it first appeared",
+              value: "18 → 806",
+              label: "Mean visited state keys, compact vs full state",
             },
             {
-              value: "8 / 56",
-              label: "Layouts the compact policy solved optimally",
+              value: "28.21",
+              label: "Mean optimal undiscounted return across the 56 layouts",
             },
           ]}
         />
 
         {/* 1 */}
-        <Section id="overview" title="Overview">
+        <Section id="replay" title="Two cities, one observation">
           <p className="leading-relaxed text-[var(--muted)]">
-            This project was completed during the{" "}
-            <strong>Introduction to Reinforcement Learning</strong> module of
-            the UPC International Winter School (July 2026), instructed by
-            Prof. Valdinei Freire da Silva of the University of São Paulo. It
-            models a sequential delivery problem as a Markov Decision Process
-            and investigates why a Q-learning agent, despite completing every
-            episode, could not reach the optimal return.
+            At pickup, the compact observation is{" "}
+            <code className={code}>(2, 1, delivery)</code> in both examples. A
+            deterministic policy that uses only that observation must choose the
+            same move in both cities, so no amount of extra training can
+            resolve the ambiguity. The full observation distinguishes the two
+            destinations, so the policy can turn either way.
           </p>
-          <p className="leading-relaxed text-[var(--muted)]">
-            The investigation combined policy evaluation, value iteration and
-            Q-learning, with a control experiment that isolated the true cause
-            of the performance gap: state aliasing caused by an incomplete state
-            representation.
-          </p>
+          <DataTable
+            numeric
+            caption="The two recorded routes shown in the replay (seed 0)."
+            head={["Example", "Compact state", "Full state"]}
+            rows={[
+              ["City A · east", "14 steps · +18", "2 steps · +30"],
+              ["City B · west", "8 steps · +24", "2 steps · +30"],
+            ]}
+          />
         </Section>
 
         {/* 2 */}
         <Section id="mdp" title="Formalising the task as an MDP">
           <p className="leading-relaxed text-[var(--muted)]">
-            The delivery task was formalised as a deterministic MDP on a 3×3
-            grid. The state is a triple{" "}
-            <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">
-              (row, col, phase)
-            </code>{" "}
-            where phase switches from 0 to 1 upon reaching the pickup point.
-            Actions are four-directional moves; entering an obstacle tile incurs
-            a cost penalty rather than blocking movement — a modelling decision
-            that reflects the difference between a closed road and a slow one.
+            The delivery task is a deterministic MDP on a 3×3 grid with two
+            stages: reach the pickup, then reach the drop-off. Entering the
+            obstacle costs a penalty rather than blocking movement, the
+            difference between a closed road and a slow one.
           </p>
           <DataTable
             caption="The delivery task as an MDP."
             head={["Element", "Definition"]}
             rows={[
-              ["State", "s = (row, col, phase), phase ∈ {0, 1}. For a 3×3 grid, |S| = 18."],
+              ["State (compact)", "s = (row, col, phase), phase ∈ {0, 1}. For a 3×3 grid, |S| = 18."],
               ["Actions", "Four one-cell moves {up, down, left, right}."],
               ["Transition", "Deterministic: T(s, a, s′) = 1 for the resulting state."],
               ["Reward", "−1 per step · −5 for the obstacle tile · +10 pickup · +20 delivery."],
@@ -107,94 +133,111 @@ export default function RLDeliveryPage() {
             ]}
           />
           <p className="leading-relaxed text-[var(--muted)]">
-            Value iteration — which has access to the full model — converged in
+            Value iteration, which has access to the full model, converged in
             nine sweeps to an optimal value of <strong>25.01</strong> at the
-            start state, providing a verifiable reference before Q-learning
-            began.
+            start state for one fixed layout. That gave a verifiable reference
+            before Q-learning, where pickup and delivery points are resampled
+            every episode.
           </p>
         </Section>
 
         {/* 3 */}
-        <Section id="finding" title="The key finding: state aliasing">
+        <Section id="results" title="What changed across ten seeds?">
           <p className="leading-relaxed text-[var(--muted)]">
-            Q-learning was trained for 3,000 episodes with randomised pickup
-            and delivery targets each episode. The agent completed 100% of
-            episodes but plateaued at a mean return of <strong>22.85</strong> —
-            5.36 points below the ceiling of 28.21.
-          </p>
-          <Callout label="Diagnosis">
-            <p>
-              The pickup and delivery locations were resampled each episode but
-              were <em>not</em> part of the state representation. The agent
-              observed only{" "}
-              <code className="rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ink)]">
-                (row, col, phase)
-              </code>
-              — so genuinely different environments collapsed into identical
-              states. This is <strong>state aliasing</strong>: the agent was
-              forced to learn one policy for situations requiring different
-              decisions.
-            </p>
-          </Callout>
-          <p className="leading-relaxed text-[var(--muted)]">
-            A control experiment — the same training with <em>fixed</em> targets
-            — separated the effect of the learning rate from the effect of the
-            representation. When targets were fixed, α made almost no
-            difference. When targets were random, only small α values worked.
-            This showed the problem was not the learning rate — it was the
-            representation.
+            Both agents completed 100% of deliveries during training. The
+            difference appeared in the return earned along the way.
           </p>
           <DataTable
             numeric
-            caption="Effect of adding target coordinates to the state. Ten seeds, 3,000 episodes."
-            head={["State representation", "Visited states", "Avg. return (final 100 eps.)"]}
+            caption="Undiscounted return averaged over the final 100 of 3,000 episodes per run, then summarised across 10 seeds."
+            head={["Observation", "Mean return ± SD", "Mean visited keys"]}
             rows={[
-              ["(row, col, phase)", "18", "22.85 ± 0.36"],
-              ["+ P1 and D1 coordinates", "≈ 806", "27.59 ± 0.12"],
-              [<em key="ceil">Ceiling — mean optimal undiscounted return</em>, "—", "28.21"],
+              ["Compact · row, column, phase", "22.85 ± 0.36", "18"],
+              ["Full · plus both addresses", "27.59 ± 0.12", "806"],
             ]}
           />
+          <Callout label="Diagnosis">
+            <p>
+              The pickup and delivery points were resampled each episode but
+              were <em>not</em> part of the compact state, so different cities
+              collapsed into identical states. A control experiment with fixed
+              targets showed that the learning rate made almost no difference
+              once the targets stopped moving: the plateau came from the
+              representation, not from a hyperparameter.
+            </p>
+          </Callout>
         </Section>
 
         {/* 4 */}
-        <Section id="contributions" title="Contributions">
+        <Section id="limits" title="Limits of the comparison">
           <p className="leading-relaxed text-[var(--muted)]">
-            The modelling and experiments below were carried out as a group
-            project. My individual follow-up was the research article that
-            documents the investigation.
+            The replay illustrates two routes, while the table summarises
+            training runs; neither measures performance on a real delivery
+            network. Both examples use the original layout, where the starting
+            square and the obstacle coincide. Moving the obstacle off the
+            starting square reduces the layout count from 56 to 42; the
+            notebook examines that change with planning only, and comparing
+            both learned policies on the revised layout remains an open
+            experiment.
           </p>
+          <p className="leading-relaxed text-[var(--muted)]">
+            The English notebook passed <strong>20 of 20</strong> numerical
+            checks against the values recorded in the study (Python 3.13,
+            NumPy 2.5, Matplotlib 3.11).
+          </p>
+        </Section>
+
+        {/* 5 */}
+        <Section id="contributions" title="Team and individual work">
+          <p className="leading-relaxed text-[var(--muted)]">
+            GridRider grew out of a team project (“The Delivery Guys”, five
+            members) in the reinforcement learning course taught by Valdinei
+            Freire of Universidade de São Paulo at the UPC International Winter
+            School. USP issued the course certificate.
+          </p>
+          <h3 className="eyebrow">Team project</h3>
           <KeyList
             items={[
               {
-                term: "MDP formalisation.",
+                term: "Environment and algorithms.",
                 detail:
-                  "Defined the full MDP (state space, action set, transition function, reward structure) and verified the optimal value by hand before running any algorithm.",
+                  "Built the initial delivery environment and explored policy evaluation, value iteration and Q-learning.",
               },
               {
-                term: "Reference benchmark.",
+                term: "First experiments.",
                 detail:
-                  "Implemented value iteration to establish an optimal reference before Q-learning, clarifying that the Q-learning gap was not a training artefact.",
+                  "Tested hyperparameters and experimented with adding the pickup and delivery coordinates to the state.",
+              },
+            ]}
+          />
+          <h3 className="eyebrow">My individual follow-up, after the course (not part of the team submission)</h3>
+          <KeyList
+            items={[
+              {
+                term: "State-aliasing investigation.",
+                detail:
+                  "Revisited the implementation in response to instructor feedback, diagnosed state aliasing and compared both representations across ten seeds.",
               },
               {
-                term: "Control experiment design.",
-                detail:
-                  "Designed the fixed-vs-randomised control condition that separated representation failure from hyperparameter sensitivity.",
+                term: "Research article.",
+                detail: "Wrote the research article independently.",
               },
               {
-                term: "Diagnosis and extended state.",
+                term: "Notebook and replay.",
                 detail:
-                  "Identified state aliasing as the structural cause and verified the fix by extending the state to include target coordinates, raising return from 22.85 to 27.59.",
+                  "Prepared the English notebook, which reproduces the values recorded in the study (20 of 20 checks), and developed the pixel-art interactive replay with AI assistance.",
               },
             ]}
           />
         </Section>
 
-        {/* 5 */}
+        {/* 6 */}
         <Section id="full-article" title="Full investigation">
           <p className="leading-relaxed text-[var(--muted)]">
-            The complete write-up — including all experimental tables, the
-            full control experiment, discussion of scaling implications and the
-            original PDF report — is in the companion research article.
+            The article covers the control experiment, the decomposition of the
+            performance gap, the sensitivity to α and γ and what the result
+            means for larger grids. Figures for the optimal policy, the learning
+            curves and the α sweep are in the companion article.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -209,7 +252,17 @@ export default function RLDeliveryPage() {
               rel="noopener noreferrer"
               className="btn btn-secondary"
             >
-              Download PDF report ↗
+              Download PDF ↗
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href="https://github.com/MariaJesusHO/gridrider"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary"
+            >
+              Code &amp; notebook on GitHub ↗
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </Section>

@@ -73,7 +73,7 @@ export default function SiteHeader({ cv }: { cv: CvInfo | null }) {
           href="/"
           className="font-serif whitespace-nowrap text-[17px] tracking-tight text-[var(--title)]"
         >
-          Maria-Jesus Huaccha
+          Maria Jesus Huaccha
         </Link>
 
         {/* Desktop */}

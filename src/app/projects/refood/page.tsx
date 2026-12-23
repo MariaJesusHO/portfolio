@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getProject } from "@/lib/projects";
 import { ProjectHero, ProjectBody } from "@/components/project";
+import { Callout } from "@/components/article";
 import {
   Section,
   Lead,
@@ -23,6 +24,7 @@ const nav = [
   { id: "personas", label: "The two-user tension" },
   { id: "research", label: "Research & process" },
   { id: "decisions", label: "Key design decisions" },
+  { id: "prototype", label: "The prototype" },
   { id: "evaluation", label: "Evaluation" },
   { id: "reflections", label: "What I learned" },
 ];
@@ -31,9 +33,11 @@ export default function ReFoodPage() {
   const meta: [string, string][] = [
     ["Year", "2026"],
     ["Context", "Academic"],
-    ["Collaboration", "Group project"],
-    ["Role", "UX Engineer — research, design system, full-stack prototype"],
-    ["Institution", "UPC · Diseno y Tecnologias UX"],
+    ["Collaboration", "React prototype built individually, for a group course"],
+    ["Role", "UX Engineer — research, design system, front-end prototype"],
+    ["Course", "Diseño y Tecnologías UX"],
+    ["Institution", "Universidad Peruana de Ciencias Aplicadas (UPC)"],
+    ["Stack", "React · TypeScript · Vite · Tailwind CSS"],
   ];
 
   return (
@@ -235,6 +239,40 @@ export default function ReFoodPage() {
               <ImagePlaceholder label="Order confirmation with automatic impact metrics" />
             </Insight>
           </div>
+        </Section>
+
+        <Section id="prototype" tag="Software" title="The prototype">
+          <P>
+            Both surfaces live in one React and TypeScript codebase: a
+            mobile-first consumer PWA to discover, reserve and pick up surprise
+            bags with a QR code, and a desktop business portal to publish bags,
+            validate pickups, handle complaints, log donations and see impact
+            metrics.
+          </P>
+          <Callout label="Simulated features">
+            <p>
+              There is no backend: all data is simulated in the browser. The
+              business portal&apos;s demand forecasts are generated
+              deterministically from each branch&apos;s identifier, and Refi,
+              the consumer assistant, answers with rules over the local
+              catalogue and orders. Both illustrate the intended experience;
+              neither is a trained AI model.
+            </p>
+          </Callout>
+          <Callout label="Later: a full-stack implementation">
+            <p>
+              This page and its demo show the simulated React prototype. In a
+              later course, Desarrollo para Entorno Web (UPC, 2026), a team
+              rebuilt ReFood as a collaborative full-stack implementation: an
+              Angular front end and a REST API on AWS (API Gateway and Lambda),
+              with data in Microsoft SQL Server on Amazon RDS. I was Product
+              Owner and a developer: I built consumer-facing features and
+              configured the AWS backend services and their integrations,
+              including rebuilding the environment when it was lost. That
+              version lives in a private team repository and is not published
+              here.
+            </p>
+          </Callout>
         </Section>
 
         <Section id="evaluation" tag="Validation" title="Evaluation">

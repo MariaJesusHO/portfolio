@@ -184,7 +184,11 @@ export function PersonaCard({
 /* ── Figures ───────────────────────────────────────────────────────────── */
 
 export function FigureRow({ children }: { children: React.ReactNode }) {
-  return <div className="flex items-start gap-4">{children}</div>;
+  return (
+    <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-4">
+      {children}
+    </div>
+  );
 }
 
 export function Figure(props: {

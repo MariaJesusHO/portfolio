@@ -8,7 +8,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Systems Engineering student and Product & UX Designer developing technical expertise in artificial intelligence, machine learning and intelligent systems.",
+    "Systems Engineering student developing expertise in artificial intelligence, with professional experience as a Senior UX Designer.",
 };
 
 /**
@@ -21,20 +21,20 @@ const portrait: { src: string; alt: string } | undefined = undefined;
 /** What I'm studying and building towards. */
 const studyAreas: [string, string][] = [
   [
-    "Applied Artificial Intelligence",
-    "Machine learning, deep learning and the engineering of intelligent systems.",
+    "Reinforcement Learning",
+    "MDP modelling, value iteration and Q-learning, state representation and multi-seed experiments.",
   ],
   [
-    "Machine Learning & Reinforcement Learning",
-    "Supervised and unsupervised learning, MDPs, policy optimisation and controlled experimentation.",
+    "Machine Learning & Deep Learning",
+    "Tree ensembles, MLP, LSTM and GRU networks, imbalanced classification, decision thresholds and segmentation.",
   ],
   [
-    "Intelligent Systems",
-    "State representation, decision-making under uncertainty and scalable AI architectures.",
+    "Agentic AI Workflows",
+    "Multi-agent orchestration with Claude Code, component governance and human checkpoints.",
   ],
   [
-    "Applied Research & Experimentation",
-    "Hypothesis-driven investigation, controlled experiments and evidence-based conclusions.",
+    "Evaluation & Reproducibility",
+    "Control experiments, paired bootstrap comparisons and reproducibility audits.",
   ],
 ];
 
@@ -42,45 +42,46 @@ const studyAreas: [string, string][] = [
 const expertise: [string, string][] = [
   [
     "Product & UX Design",
-    "Over eight years across fintech, civic tech, enterprise systems and social-impact products.",
+    "Senior UX Designer with over eight years across fintech, civic tech, enterprise systems and social-impact products.",
   ],
   [
-    "Software Engineering",
-    "Software architecture, AI-assisted development and design-to-code implementation.",
+    "UX Engineering",
+    "Design systems, accessibility and React / TypeScript prototypes, increasingly built with AI-assisted workflows.",
   ],
   [
-    "Agentic AI",
-    "LLM workflow orchestration, multi-agent coordination and human-in-the-loop validation.",
+    "Research & Evaluation",
+    "User research, service design and usability heuristics: deciding what evidence a design decision needs.",
   ],
 ];
 
 const skills: { group: string; items: string[] }[] = [
-  { group: "Programming & Data", items: ["Python", "SQL", "NumPy", "pandas", "SQLite"] },
+  { group: "Programming & Data", items: ["Python", "SQL", "NumPy", "pandas", "Jupyter"] },
   {
     group: "Machine Learning",
     items: [
       "scikit-learn",
-      "Supervised learning",
-      "Unsupervised learning",
-      "Reinforcement learning",
-      "Model evaluation",
+      "TensorFlow / Keras",
+      "Tree ensembles",
+      "LSTM / GRU",
+      "Clustering & PCA",
+      "Q-learning & value iteration",
     ],
   },
   {
     group: "AI & Automation",
-    items: ["LLM workflow orchestration", "Multi-agent workflows", "Claude Code"],
+    items: ["Claude Code", "Multi-agent workflows", "Agent & skill specifications"],
   },
   {
-    group: "Software Engineering",
-    items: ["Git", "Software architecture", "AI-assisted React / TypeScript"],
+    group: "Software & UX Engineering",
+    items: ["Git", "React", "TypeScript", "Design systems", "Accessibility"],
   },
 ];
 
 const glance: [string, string][] = [
   ["Based in", "Peru"],
   ["Studying", "Systems Engineering, UPC (expected 2028)"],
-  ["In UX since", "2018"],
-  ["Open to", "Collaborations & good conversations"],
+  ["Developing expertise in", "Artificial intelligence"],
+  ["Professional experience", "Senior UX Designer, since 2018"],
 ];
 
 function AreaList({ items }: { items: [string, string][] }) {
@@ -112,24 +113,31 @@ export default function About() {
             <p className="eyebrow">About</p>
             <h1 className="t-page mt-3">Hi, I&apos;m Maje.</h1>
             <p className="mt-2 text-lg font-medium text-[var(--accent)]">
-              Systems Engineering student · Applied AI · Product &amp; UX Designer.
+              Systems Engineering student · Artificial intelligence · Senior UX Designer.
             </p>
             <div className="mt-6 space-y-4 leading-relaxed text-[var(--muted)]">
               <p>
-                I study Systems Engineering at UPC and have worked in product
-                and UX design since 2018 — across fintech, civic tech,
-                enterprise systems and social-impact products. I am now
-                developing technical expertise in artificial intelligence,
-                machine learning and intelligent systems through coursework,
-                international programmes and independent projects.
+                I&apos;m a Systems Engineering student at UPC developing
+                expertise in artificial intelligence through coursework,
+                international programmes and research projects, from
+                reinforcement learning to machine learning evaluation. My goal
+                is to pursue an MSc in Artificial Intelligence in Europe and
+                move towards AI engineering and applied research.
               </p>
               <p>
-                Human-centred design gives me a particular lens on AI: I care
-                not only about whether an intelligent system works, but about how
-                it reasons, where it fails and what it means for the people who
-                rely on it. My goal is to pursue an MSc in Artificial
-                Intelligence in Europe and move towards AI engineering and
-                applied research.
+                In design, I often ask what someone needs to know to make a good
+                decision. Lately, I&apos;ve been asking the same question about
+                learning agents: a Q-learning courier that cannot see both
+                addresses, or a credit model whose scores only become decisions
+                once someone sets a threshold.
+              </p>
+              <p>
+                That question comes from professional practice. I have worked
+                in product and UX design since 2018, most recently as a Senior
+                UX Designer, across fintech, civic tech, enterprise systems and
+                social-impact products. It shapes how I approach AI: not only
+                whether a system works, but how it fails and what that means
+                for the people who rely on it.
               </p>
             </div>
           </div>
@@ -155,6 +163,18 @@ export default function About() {
         </div>
       </section>
 
+      {/* ── Education & training ─────────────────────────────────────── */}
+      <section
+        id="education"
+        className="section scroll-mt-16 border-t border-[var(--line)]"
+        aria-labelledby="education-h"
+      >
+        <div className="container-page">
+          <SectionHeader id="education-h" title="Education and training" />
+          <EducationList items={education} variant="detailed" />
+        </div>
+      </section>
+
       {/* ── Areas: study vs. established expertise ───────────────────── */}
       <section className="section border-t border-[var(--line)]" aria-labelledby="focus-h">
         <div className="container-page">
@@ -165,7 +185,7 @@ export default function About() {
               <AreaList items={studyAreas} />
             </div>
             <div>
-              <h3 className="eyebrow mb-3">Professional expertise</h3>
+              <h3 className="eyebrow mb-3">Complementary professional experience</h3>
               <AreaList items={expertise} />
             </div>
           </div>
@@ -184,18 +204,6 @@ export default function About() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── Education & training ─────────────────────────────────────── */}
-      <section
-        id="education"
-        className="section scroll-mt-16 border-t border-[var(--line)]"
-        aria-labelledby="education-h"
-      >
-        <div className="container-page">
-          <SectionHeader id="education-h" title="Education and training" />
-          <EducationList items={education} variant="detailed" />
         </div>
       </section>
 

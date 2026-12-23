@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!--
+  Editable source of the English CV (public/cv.pdf).
+  Edit the text below, then rebuild the PDF: see cv/README.md.
+  Keep it to two A4 pages; check the preview before publishing.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Maria Jesus Huaccha – CV</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 19mm 15mm 19mm;
+    @bottom-right {
+      content: "Maria Jesus Huaccha  |  " counter(page);
+      font-family: Calibri, Carlito, "Liberation Sans", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #5b6b82;
+    }
+  }
+  :root {
+    --ink: #111;
+    --muted: #444;
+    --rule: #b4c6dc;
+    --link: #2f5597;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: Calibri, Carlito, "Liberation Sans", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  /* On screen, show the sheet roughly as printed. */
+  @media screen {
+    body { max-width: 172mm; margin: 12mm auto; }
+  }
+  a { color: var(--link); text-decoration: none; }
+
+  h1 { font-size: 25pt; line-height: 1.1; margin: 0 0 6pt; font-weight: 700; }
+  .headline { font-size: 12.5pt; margin: 0 0 5pt; }
+  .contact { font-family: Arial, "Liberation Sans", sans-serif; font-size: 9pt; color: var(--link); margin: 0 0 4pt; }
+  .contact .sep { color: #8a9bb3; margin: 0 5pt; }
+
+  h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 10pt 0 4pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.75pt solid var(--rule);
+    break-after: avoid;
+  }
+  p { margin: 0; }
+
+  ul { margin: 2pt 0 0; padding-left: 15pt; }
+  ul ul { list-style: circle; margin-top: 1pt; }
+  li { margin: 0 0 2pt; }
+  li::marker { font-size: 0.9em; }
+
+  .entry { margin: 0 0 6pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; break-after: avoid; }
+  .title { font-weight: 700; }
+  .meta { flex: none; font-size: 9.5pt; color: var(--muted); text-align: right; }
+  .entry ul { margin-top: 1pt; }
+
+  .edu > li { margin-bottom: 4pt; }
+  .edu .title { display: inline; }
+
+  .skills p { margin-bottom: 2pt; }
+  .skills b { font-weight: 700; }
+
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Maria Jesus Huaccha</h1>
+  <p class="headline">Systems Engineering &amp; Applied AI</p>
+  <p class="contact">
+    Lima, Peru<span class="sep">|</span><a href="https://github.com/MariaJesusHO">github.com/MariaJesusHO</a><span class="sep">|</span><a href="https://mariajesusho-portfolio.vercel.app/">mariajesusho-portfolio.vercel.app</a><span class="sep">|</span><a href="https://www.linkedin.com/in/maria-jesus-ho">linkedin.com/in/maria-jesus-ho</a>
+  </p>
+</header>
+
+<h2>Profile</h2>
+<p>Systems Engineering student with an established professional background in UX and digital product design. Currently developing expertise in artificial intelligence, machine learning, reinforcement learning and agentic systems through academic research and independent technical projects. Interested in building intelligent, reliable and human-centred systems that address real-world challenges.</p>
+
+<h2>Education and Training</h2>
+<ul class="edu">
+  <li><span class="title">Systems Engineering (Bachelor’s degree) – 2024 – Present</span>
+    <ul>
+      <li>Universidad Peruana de Ciencias Aplicadas (UPC) | Lima, Peru | Expected graduation: 2028</li>
+      <li>Relevant coursework: Data Structures and Algorithms, Calculus, Discrete Mathematics, Applied Statistics, Software Architecture and Database Systems.</li>
+    </ul>
+  </li>
+  <li><span class="title">Data Science with Python – Aug 2026</span>
+    <ul>
+      <li>Oxford International Study Abroad Programme | St Antony’s College, Oxford, UK</li>
+      <li>Grade: A+ (Outstanding) | 6 ECTS | 150 study hours</li>
+    </ul>
+  </li>
+  <li><span class="title">Introduction to Reinforcement Learning – Jul 2026</span>
+    <ul>
+      <li>International Winter School, UPC | Instructor: Prof. Valdinei Freire da Silva (University of São Paulo)</li>
+    </ul>
+  </li>
+  <li><span class="title">Artificial Intelligence and Software Development – Aug 2025</span>
+    <ul>
+      <li>International Academic Mission, Universidad de los Andes | Bogotá, Colombia | 30 hours</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>Honours and Awards</h2>
+<div class="entry">
+  <p class="title">Academic Excellence Scholarship – 2026</p>
+  <p>Oxford International Study Abroad Programme: recognised academic performance during the Data Science with Python Summer School and at UPC.</p>
+</div>
+
+<h2>Selected Technical Projects</h2>
+<div class="entry">
+  <div class="row"><span class="title">GridRider — Reinforcement Learning</span><span class="meta">2026 · Academic group project, individual extension</span></div>
+  <ul>
+    <li>Group project: investigated state aliasing in tabular Q-learning through compact and expanded state representations, evaluated across ten random seeds.</li>
+    <li>Individual extension after the course: wrote a research article, ran reproducibility checks and built an interactive policy replay.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Credit Card Default Prediction</span><span class="meta">2026 · Academic group project</span></div>
+  <ul><li>Compared tree-based ensembles and neural networks for credit default prediction, including risk segmentation and decision-threshold analysis. Reconstructed the experimental environment and documented a reproducibility audit.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">UX Engineering Flow</span><span class="meta">2026 · Independent project</span></div>
+  <ul><li>Developed a multi-agent workflow for translating product requirements into React interfaces, incorporating design-system constraints, accessibility evaluation and human validation.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Data Analysis &amp; Classification</span><span class="meta">2026 · Oxford International Study Abroad Programme · Group project</span></div>
+  <ul><li>Conducted exploratory data analysis and classification experiments using the Linnerud and Wine datasets, examining feature scaling, model performance and cross-validation.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">ReFood Perú</span><span class="meta">2026 · Academic project, UPC</span></div>
+  <ul><li>Conceived a two-sided food-rescue platform and independently built its React and TypeScript prototype. Later served as Product Owner and developer in a collaborative Angular full-stack implementation, developing consumer-facing features and configuring AWS backend services and integrations.</li></ul>
+</div>
+
+<h2 class="page-break">Professional Experience</h2>
+<div class="entry">
+  <div class="row"><span class="title">UX Designer | Koronet</span><span class="meta">Feb 2025 – Present</span></div>
+  <ul>
+    <li>Created reusable Claude Code skills for work intake, prioritisation and review, with explicit human approval before outbound actions.</li>
+    <li>Built AI-assisted prototypes for eShops and Fintech and used them in customer testing to inform decisions before engineering implementation.</li>
+    <li>Maintained UI kits in two product repositories and defined when to reuse, create or share components. Trained UX colleagues in AI-assisted workflows.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Senior Product Designer | Delosi</span><span class="meta">Mar 2024 – Jan 2025</span></div>
+  <ul><li>Led the design of three mobile applications and one web platform. Helped expand Alfie from one restaurant brand to eight and designed a food expiry tracking app adopted by five brands.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Senior Product Designer | Talently</span><span class="meta">Sep 2022 – Jan 2024</span></div>
+  <ul><li>Led product design for Hire, a recruitment platform that used AI to match candidates to jobs.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Senior UI Designer (Freelance) | Government of Peru</span><span class="meta">Feb 2021 – Dec 2023</span></div>
+  <ul><li>Designed interfaces and workflows for Facilita Perú, a shared government platform supporting the digitisation of public services. Collaborated on configurable forms, request and document management, role-based workflows, citizen-facing services and responsive interfaces, and contributed to the government’s design system.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Senior UI Designer | Rímac Seguros</span><span class="meta">Feb 2021 – Aug 2022</span></div>
+  <ul>
+    <li>Co-designed the investment dashboard interface for a life insurance product and designed payment interfaces for the mobile app, enabling customers to pay for multiple products in one place.</li>
+    <li>Designed and documented design system components and led Figma training sessions for team members.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Mid-level UX/UI Designer | Tottus</span><span class="meta">May 2020 – Feb 2021</span></div>
+  <ul>
+    <li>Created a UI kit and visual guidelines for analytics dashboards to improve usability and stakeholder satisfaction.</li>
+    <li>Led training on visual guidelines and dashboard design practices for a cross-functional agile team.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">UX/UI Designer | Aynitech Group</span><span class="meta">Feb 2018 – May 2020</span></div>
+  <ul>
+    <li>Designed and prototyped business intelligence dashboards for clients in the United States, Chile and Peru as part of the BI Factory team.</li>
+    <li>Promoted the use of Figma and Zeplin and trained colleagues to improve design workflows and deliverables.</li>
+  </ul>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Programming and data:</b> Python, NumPy, pandas, Matplotlib, Jupyter, SQL</p>
+  <p><b>Machine learning:</b> scikit-learn, TensorFlow/Keras, tree-based ensembles, recurrent neural networks (LSTM, GRU), K-Means clustering, cross-validation and model evaluation</p>
+  <p><b>Reinforcement learning:</b> Markov Decision Processes, value iteration, tabular Q-learning, multi-seed evaluation</p>
+  <p><b>Cloud and backend (academic projects):</b> AWS Lambda, Amazon API Gateway, Amazon RDS, REST APIs, Microsoft SQL Server</p>
+  <p><b>Engineering:</b> Git, software architecture, React, Angular, TypeScript, Claude Code, multi-agent LLM workflows</p>
+  <p><b>Design:</b> Figma, design systems, prototyping, usability testing, accessibility review</p>
+</div>
+
+<h2>Languages</h2>
+<p>Spanish: Native<span class="sep" style="margin:0 6pt">|</span>English: Advanced</p>
+
+</body>
+</html>
