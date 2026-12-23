@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getProject } from "@/lib/projects";
 import { ProjectHero, ProjectBody } from "@/components/project";
 import { Callout } from "@/components/article";
+import { OptionalFigure, OptionalFigureRow } from "@/components/OptionalFigure";
+import type { CaseFigure } from "@/lib/case-studies";
 import {
   Section,
   Lead,
@@ -13,6 +15,91 @@ import {
 } from "@/components/case-study";
 
 const project = getProject("refood")!;
+
+/**
+ * Screenshots of the live demo (simulated data), captured at 2x from
+ * re-food-brown.vercel.app: mobile at 390 px, the business portal at 1280 px.
+ */
+const dir = "/images/projects/refood";
+const shot = (
+  name: string,
+  alt: string,
+  caption: string,
+  frame: CaseFigure["frame"] = "mobile",
+): CaseFigure => ({ src: `${dir}/${name}.webp`, alt, caption, frame });
+
+const fig = {
+  cover: shot(
+    "cover",
+    "ReFood business portal dashboard beside the consumer app's explore feed on a phone",
+    "The two surfaces of the prototype: the business portal and the consumer app.",
+    "desktop",
+  ),
+  explore: shot(
+    "explore",
+    "Consumer explore feed: bag cards with photo, restaurant name, bag title, original and rescue price, distance, pickup window and rating",
+    "Explore feed: the restaurant leads each card, with the price beside it.",
+  ),
+  restaurant: shot(
+    "restaurant",
+    "Restaurant page for KFC Plaza San Miguel with rating, verification badge and today's bags, including content and allergen tags",
+    "Restaurant page: who is behind the bag, and what it may contain.",
+  ),
+  dashboard: shot(
+    "business-dashboard",
+    "Business portal corporate dashboard: bags sold, revenue recovered, food saved and CO2 avoided, a weekly bar chart and a per-branch table",
+    "Business dashboard: results framed as food rescued and CO₂ avoided.",
+    "desktop",
+  ),
+  booking: shot(
+    "booking",
+    "Booking screen: bag summary, quantity stepper and payment methods Yape, Plin, card, Apple Pay and pay at pickup",
+    "Booking: one screen for quantity and payment.",
+  ),
+  newBag: shot(
+    "business-new-bag",
+    "Business portal form to publish a new surprise bag: branch, title, category, original and rescue price, pickup window, quantity, diet tags and allergens",
+    "Publishing a bag from the business portal, with defaults pre-filled.",
+    "desktop",
+  ),
+  confirmed: shot(
+    "booking-confirmed",
+    "Booking confirmed screen with pickup QR code, pickup window, payment method and a line on food and CO2 saved by this booking",
+    "Confirmation: the impact of the booking appears without an extra step.",
+  ),
+  paymentFailed: shot(
+    "payment-failed",
+    "Payment failed screen explaining the bank declined the transaction, with Retry payment and Change payment method buttons",
+    "After the audit: a failed payment explains itself and offers two ways out.",
+  ),
+  orderDetail: shot(
+    "order-detail",
+    "Order detail with three tabs, Pickup, Detail and Review; the Pickup tab shows the QR code, a simulate-scan button and cancel",
+    "After the audit: order detail split into Pickup, Detail and Review tabs.",
+  ),
+  map: shot(
+    "map",
+    "Map of Lima with numbered pins coloured by bag availability: available, few left, sold out",
+    "Map view, with pins coloured by availability.",
+  ),
+  assistant: shot(
+    "assistant",
+    "Refi assistant chat screen with a greeting and suggested questions",
+    "Refi, the rule-based assistant (simulated, not a trained model).",
+  ),
+  forecast: shot(
+    "business-forecast",
+    "Business portal surplus forecast: seven-day bar chart with confidence bands and a recommendation of publish time and discount",
+    "Surplus forecast and publishing recommendation (simulated data).",
+    "desktop",
+  ),
+  pickups: shot(
+    "business-pickups",
+    "Business portal pending pickups list with order codes, bag, branch, payment method and buttons to scan the QR or enter the code",
+    "Pickup validation: scan the QR code or type the order code.",
+    "desktop",
+  ),
+} satisfies Record<string, CaseFigure>;
 
 export const metadata: Metadata = {
   title: project.title,
@@ -46,10 +133,7 @@ export default function ReFoodPage() {
 
       {/* Cover */}
       <div className="container-page pt-8 empty:hidden">
-        <ImagePlaceholder
-          label="Hero / cover shot -- ReFood explore feed and business portal side by side (app mockup)"
-          ratio="16 / 8"
-        />
+        <OptionalFigure figure={fig.cover} />
       </div>
 
       <ProjectBody nav={nav}>
@@ -182,7 +266,7 @@ export default function ReFoodPage() {
                 anxiety&rdquo; without removing the surprise element that keeps
                 margins viable for operators.
               </P>
-              <ImagePlaceholder label="Explore feed -- bag card with brand/logo above price (mobile)" />
+              <OptionalFigureRow figures={[fig.explore, fig.restaurant]} />
             </Insight>
 
             <Insight
@@ -201,7 +285,7 @@ export default function ReFoodPage() {
                 was a copy decision enforced across the entire design system,
                 not a one-off label choice.
               </P>
-              <ImagePlaceholder label="Business portal dashboard -- bags rescued / CO2 avoided metrics" />
+              <OptionalFigure figure={fig.dashboard} />
             </Insight>
 
             <Insight
@@ -219,7 +303,7 @@ export default function ReFoodPage() {
                 prototype enforces both through a minimal-step booking screen
                 and a one-tap-repeat pattern for operators.
               </P>
-              <ImagePlaceholder label="Booking flow steps (consumer) and quick bag-creation (operator)" />
+              <OptionalFigureRow figures={[fig.newBag, fig.booking]} />
             </Insight>
 
             <Insight
@@ -236,7 +320,7 @@ export default function ReFoodPage() {
                 removes the effort cost that would otherwise filter it out of
                 the core journey.
               </P>
-              <ImagePlaceholder label="Order confirmation with automatic impact metrics" />
+              <OptionalFigure figure={fig.confirmed} />
             </Insight>
           </div>
         </Section>
@@ -249,6 +333,8 @@ export default function ReFoodPage() {
             validate pickups, handle complaints, log donations and see impact
             metrics.
           </P>
+          <OptionalFigureRow figures={[fig.forecast, fig.map]} />
+          <OptionalFigureRow figures={[fig.pickups, fig.assistant]} />
           <Callout label="Simulated features">
             <p>
               There is no backend: all data is simulated in the browser. The
@@ -308,7 +394,7 @@ export default function ReFoodPage() {
                 design for the happy path; the audit forced me to account for
                 what happens when the system fails the user.
               </P>
-              <ImagePlaceholder label="Before / after -- payment failure state added" />
+              <OptionalFigure figure={fig.paymentFailed} />
             </Insight>
 
             <Insight
@@ -326,7 +412,7 @@ export default function ReFoodPage() {
                 simplification for its own sake — it is removing the cognitive
                 cost of deciding what to look at.
               </P>
-              <ImagePlaceholder label="Before / after -- order detail restructured into three tabs" />
+              <OptionalFigure figure={fig.orderDetail} />
             </Insight>
 
             <Insight
